@@ -1,0 +1,22 @@
+{
+  "name": "rsa16",
+  "owner": {
+    "name": "Rehan Ali"
+  },
+  "description": "Personal agent skills, forked from mattpocock/skills.",
+  "plugins": [
+    {
+      "name": "rsa16-skills",
+      "source": "./",
+      "description": "Personal agent skills for engineering work: grilling, specs, tickets, TDD, review, architecture, and the writing tools around them.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "tdd",
+        "code-review",
+        "grilling"
+      ]
+    }
+  ]
+}
