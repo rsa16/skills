@@ -6,25 +6,39 @@ set -euo pipefail
 # UPSTREAM.md:
 #
 #   git checkout upstream/main -- skills/engineering/tdd
+#   ./scripts/upstream-ids.sh
 #
 # Never pull a path recorded as `forked`: that overwrite would discard your edits.
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"
 
-git fetch --no-tags --quiet upstream main:refs/remotes/upstream/main
+BASE="$(sed -n 's/^.*Last synced from upstream:\*\* `\([0-9a-f]\{40\}\)`.*$/\1/p' UPSTREAM.md)"
+if [ -z "$BASE" ]; then
+  echo "error: could not read the last synced SHA from UPSTREAM.md" >&2
+  exit 1
+fi
 
-echo "upstream: $(git rev-parse --short upstream/main)"
+git fetch --no-tags --quiet upstream main:refs/remotes/upstream/main
+HEAD_SHA="$(git rev-parse upstream/main)"
+
+if [ "$BASE" = "$HEAD_SHA" ]; then
+  echo "up to date with upstream ($(git rev-parse --short "$HEAD_SHA"))"
+  exit 0
+fi
+
+echo "last synced: $(git rev-parse --short "$BASE")"
+echo "upstream:    $(git rev-parse --short "$HEAD_SHA")"
 echo
-echo "changed under skills/, upstream vs here:"
-git diff --stat "$(git rev-parse HEAD:skills)" "$(git rev-parse upstream/main:skills)" || true
+echo "upstream changes since then:"
+git diff --stat "$(git rev-parse "$BASE:skills")" "$(git rev-parse "$HEAD_SHA:skills")" || true
 echo
-echo "new or removed skill directories upstream:"
+echo "skill directories added or removed upstream:"
 comm -13 \
-  <(git ls-tree -r --name-only HEAD:skills | grep '/SKILL.md$' | sed 's|/SKILL.md$||' | sort) \
-  <(git ls-tree -r --name-only upstream/main:skills | grep '/SKILL.md$' | sed 's|/SKILL.md$||' | sort) \
+  <(git ls-tree -r --name-only "$BASE:skills" | grep '/SKILL.md$' | sed 's|/SKILL.md$||' | sort) \
+  <(git ls-tree -r --name-only "$HEAD_SHA:skills" | grep '/SKILL.md$' | sed 's|/SKILL.md$||' | sort) \
   | sed 's/^/  added:   /' || true
 comm -23 \
-  <(git ls-tree -r --name-only HEAD:skills | grep '/SKILL.md$' | sed 's|/SKILL.md$||' | sort) \
-  <(git ls-tree -r --name-only upstream/main:skills | grep '/SKILL.md$' | sed 's|/SKILL.md$||' | sort) \
+  <(git ls-tree -r --name-only "$BASE:skills" | grep '/SKILL.md$' | sed 's|/SKILL.md$||' | sort) \
+  <(git ls-tree -r --name-only "$HEAD_SHA:skills" | grep '/SKILL.md$' | sed 's|/SKILL.md$||' | sort) \
   | sed 's/^/  removed: /' || true
