@@ -8,7 +8,6 @@ Skills live in bucket folders under `skills/`:
 
 - `engineering/`: daily code work
 - `productivity/`: daily non-code workflow tools
-- `in-progress/`: beta, may change or disappear
 - `misc/`: one-off tools, not daily drivers
 
 Every skill is a directory containing `SKILL.md`, and usually `agents/openai.yaml` for Codex UI metadata. Supporting reference files live inside the skill that owns them.

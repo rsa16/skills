@@ -22,7 +22,6 @@ There is a Claude Code / Codex plugin manifest in [`.claude-plugin/plugin.json`]
 | --- | --- |
 | [`skills/engineering/`](./skills/engineering/README.md) | Daily code work: grilling, specs, tickets, TDD, review, architecture. |
 | [`skills/productivity/`](./skills/productivity/README.md) | Non-code workflow: handoff, teaching, writing for agents. |
-| [`skills/in-progress/`](./skills/in-progress/README.md) | Beta. Works, not yet trusted, can change without warning. |
 | [`skills/misc/`](./skills/misc/README.md) | One-off setup tools that don't earn a daily slot. |
 
 Start with [`ask-skills`](./skills/engineering/ask-skills/SKILL.md) if you don't know which one fits: it maps the flows.

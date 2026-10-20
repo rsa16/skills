@@ -26,7 +26,6 @@ Anything not listed as forked is vendored.
 | `skills/engineering/triage/` | Skill-id rename only. |
 | `skills/engineering/wayfinder/` | Skill-id rename only. |
 | `skills/engineering/README.md` | Rewritten first line, keeps the upstream skill list. |
-| `skills/in-progress/README.md` | Upstream install instructions removed (there is no plugin to exclude these from here). |
 | `skills/misc/README.md` | Reworded promotion note. |
 | `.agents/invocation.md` | Skill-id rename only. |
 

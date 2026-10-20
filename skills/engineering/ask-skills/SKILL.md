@@ -92,19 +92,9 @@ Off the main flow entirely.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 
-## Off the map: beta and one-off tools
+## Off the map: one-off tools
 
-Kept here but not trusted enough to route to by default. Counted in none of the flows above.
-
-Beta, from `in-progress/`:
-
-- **`/chief-of-staff`**: pursue one long-running goal inside a single session by co-ordinating subagents.
-- **`/claude-handoff`**: hand the current conversation to a fresh background agent seeded with a handoff summary.
-- **`/loop-me`**: grill yourself into implementable workflow specs over multiple sessions.
-- **`/setup-ts-deep-modules`**: wire dependency-cruiser into a TypeScript repo so each package is a deep module.
-- **`/writing-fragments`**, **`/writing-beats`**, **`/writing-shape`**: mine raw writing fragments, arrange them as beats, then shape them into an article.
-
-One-off setup tools, from `misc/`:
+Kept here, but no flow routes to them. Reach for one directly when the job is specifically setup work.
 
 - **`/setup-pre-commit`**: Husky, lint-staged, Prettier, type checking and tests on commit.
 - **`/git-guardrails-claude-code`**: hooks that block destructive git commands before they run.
