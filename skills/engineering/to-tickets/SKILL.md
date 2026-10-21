@@ -39,23 +39,35 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
-### 4. Quiz the user
+### 4. Check independence
+
+Compare every ticket's **touch set**: the modules and named symbols it changes. Tickets that share a touch set are **sequenced, not parallelised**, even when their behaviour is otherwise independent. Add a blocking edge between them so only one is in flight at a time, or fold them into one ticket if they cannot be separated cleanly. A shared touch set is a reason to order work, not a reason to run it concurrently.
+
+Record an **independence note** in the breakdown: list which tickets have disjoint touch sets and can run in parallel, and which are serialised because they touch the same module or symbol, with the reason. Missing or vague touch sets are a reason to keep two tickets serialised until the overlap is resolved.
+
+### 5. Quiz the user
 
 Present the proposed breakdown as a numbered list. For each ticket, show:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
+- **Touch set**: the modules and named symbols it changes
+- **Verification**: how the work will be proven
+- **Risk**: what could go wrong, and whether it needs human sign-off
+
+Include the independence note with the list.
 
 Ask the user:
 
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
+- Is the independence note correct: are any tickets that share a touch set still shown as parallel?
 - Should any tickets be merged or split further?
 
 Iterate until the user approves the breakdown.
 
-### 5. Publish the tickets to the configured tracker
+### 6. Publish the tickets to the configured tracker
 
 Publish the approved tickets. **How** depends on the tracker `/setup-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
 
@@ -76,8 +88,20 @@ Do NOT close or modify any parent issue.
 
 **Status:** ready-for-agent
 
+## Acceptance criteria
+
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
+
+**Verification:** the commands or observable checks that prove each criterion, with the expected result. Prefer a command over an assertion.
+
+**Definition of done:** every acceptance criterion met and verified, the named checks green with observed results, and no unrelated changes in the diff.
+
+**Risk:** low, medium, or high, with the reason. Call out public contracts, data migration, security-sensitive code, and irreversible operations.
+
+**Touch set:** the modules and named symbols this ticket changes. No line numbers or transient file paths.
+
+**Stop if:** conditions that require stopping and asking the human, such as a schema or public contract change, a new dependency, a security-sensitive edit, or a touch set that has to grow beyond this list.
 
 </local-ticket-template>
 
@@ -96,10 +120,30 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 - [ ] Criterion 1
 - [ ] Criterion 2
 
+## Verification
+
+The commands or observable checks that prove each criterion, with the expected result. Prefer a command over an assertion.
+
+## Definition of done
+
+Every acceptance criterion met and verified, the named checks green with observed results, and no unrelated changes in the diff.
+
+## Risk
+
+Low, medium, or high, with the reason. Call out public contracts, data migration, security-sensitive code, and irreversible operations.
+
+## Touch set
+
+The modules and named symbols this ticket changes. No line numbers or transient file paths.
+
+## Stop if
+
+Conditions that require stopping and asking the human, such as a schema or public contract change, a new dependency, a security-sensitive edit, or a touch set that has to grow beyond this list.
+
 ## Blocked by
 
 - A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
 
 </issue-template>
 
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+In either form, name modules and symbols instead of line numbers or transient file paths: say which module changes and which named symbol it exposes, not a file path with a line number. Paths move and lines drift; modules and symbols survive both. The same goes for code snippets, which go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
