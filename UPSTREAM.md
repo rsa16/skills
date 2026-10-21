@@ -28,6 +28,7 @@ Anything not listed as forked is vendored.
 | `skills/engineering/tdd/` | Resolves the refactor contradiction and adds test-integrity rules. |
 | `skills/engineering/README.md` | Rewritten first line, keeps the upstream skill list. |
 | `skills/misc/README.md` | Reworded promotion note. |
+| `skills/misc/setup-pre-commit/` | Fast staged-file hook, formatter detection, and CI secret and dependency checks. |
 | `.agents/invocation.md` | Skill-id rename only. |
 
 The six "skill-id rename only" skills are mechanical: the only difference is the `setup-matt-pocock-skills` and `ask-matt` strings. `scripts/upstream-ids.sh` re-applies that rewrite, so they can be treated as vendored during a sync.
