@@ -6,9 +6,10 @@ How the engineering skills should consume this repo's domain documentation when 
 
 - **`GLOSSARY.md`** at the repo root, or
 - **`GLOSSARY-MAP.md`** at the repo root if it exists: it points at one `GLOSSARY.md` per context. Read each one relevant to the topic.
+- **`docs/domain.md`**, when it exists: the repo's invariants, business rules, and edge-case scenarios. In multi-context repos, read the one beside each context glossary that `GLOSSARY-MAP.md` points at.
 - **`docs/adr/`**: read ADRs that touch the area you're about to work in. In multi-context repos, also check `src/<context>/docs/adr/` for context-scoped decisions.
 
-If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms or decisions actually get resolved.
+If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms, invariants, or decisions actually get resolved. That includes `docs/domain.md`, which appears only once the first invariant is written down.
 
 ## File structure
 
@@ -17,9 +18,11 @@ Single-context repo (most repos):
 ```
 /
 ├── GLOSSARY.md
-├── docs/adr/
-│   ├── 0001-event-sourced-orders.md
-│   └── 0002-postgres-for-write-model.md
+├── docs/
+│   ├── domain.md                       ← invariants, business rules, edge cases
+│   └── adr/
+│       ├── 0001-event-sourced-orders.md
+│       └── 0002-postgres-for-write-model.md
 └── src/
 ```
 
@@ -28,14 +31,20 @@ Multi-context repo (presence of `GLOSSARY-MAP.md` at the root):
 ```
 /
 ├── GLOSSARY-MAP.md
-├── docs/adr/                          ← system-wide decisions
+├── docs/
+│   ├── domain.md                       ← system-wide invariants, when needed
+│   └── adr/                            ← system-wide decisions
 └── src/
     ├── ordering/
     │   ├── GLOSSARY.md
-    │   └── docs/adr/                  ← context-specific decisions
+    │   ├── docs/
+    │   │   ├── domain.md               ← ordering invariants
+    │   │   └── adr/                    ← context-specific decisions
     └── billing/
         ├── GLOSSARY.md
-        └── docs/adr/
+        └── docs/
+            ├── domain.md               ← billing invariants
+            └── adr/
 ```
 
 ## Use the glossary's vocabulary
