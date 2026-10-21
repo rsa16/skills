@@ -122,6 +122,6 @@ The plan is done only when all of these are true:
 - [ ] Every module in the touch set is named by path, including tests.
 - [ ] Every acceptance criterion maps to at least one verification command, or is explicitly marked as not yet verifiable with the reason.
 - [ ] Every consequential choice (architecture, public contract, dependency, migration, security, scope) is either approved by the user or explicitly waived by them.
-- [ ] The plan contains no production edits, and `git status` shows no changes made by this planning pass.
+- [ ] No production or test files changed; the only new file is the plan document if the user asked for one.
 
 If the user declines to approve or waive a consequential choice, leave it under open questions and stop. Do not start implementing around an unapproved decision.
