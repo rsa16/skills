@@ -25,6 +25,7 @@ Anything not listed as forked is vendored.
 | `skills/engineering/to-tickets/` | Skill-id rename only. |
 | `skills/engineering/triage/` | Skill-id rename only. |
 | `skills/engineering/wayfinder/` | Skill-id rename only. |
+| `skills/engineering/tdd/` | Resolves the refactor contradiction and adds test-integrity rules. |
 | `skills/engineering/README.md` | Rewritten first line, keeps the upstream skill list. |
 | `skills/misc/README.md` | Reworded promotion note. |
 | `.agents/invocation.md` | Skill-id rename only. |
