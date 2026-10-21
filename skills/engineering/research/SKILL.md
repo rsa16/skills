@@ -21,7 +21,7 @@ A secondary source can point you at a primary one, but it never replaces it when
 
 ## Citation rule
 
-Every claim cites the source that owns it. A citation is a link plus, where the fact can drift, the version or date it applies to. For example: "README at v2.3.0" or "RFC 9110, section 9.3.1". If you cannot cite it, it is not a finding: drop it or mark it explicitly as unverified.
+Every claim cites the source that owns it. A citation is a link, the source type from the hierarchy above, and, where the fact can drift, the version or date it applies to. For example: "README at v2.3.0" or "RFC 9110, section 9.3.1". If you cannot cite it, it is not a finding: drop it or mark it explicitly as unverified.
 
 Prefer a link a fresh agent can open without the original conversation. Quote the smallest passage that supports the claim when the source is long. Do not cite a search results page, an aggregator, or model memory as the owner of a fact.
 
@@ -66,9 +66,9 @@ The direct answer first. One confidence label (confirmed, likely, or unclear) an
 
 ## Evidence
 
-Numbered claims, each with its source and the version or date where it matters.
+Numbered claims, each with its source type, link, and the version or date where it matters.
 
-1. Claim. ([source](link), version or date)
+1. Claim. ([source](link), official docs, v2.3.0)
 2. ...
 
 ## Caveats

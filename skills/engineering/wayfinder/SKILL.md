@@ -22,6 +22,8 @@ The map is a single issue on this repo's issue tracker, labelled `wayfinder:map`
 
 The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
 
+**Maps and tickets are visible to collaborators.** Treat every map body, ticket body, resolution comment, and linked asset as readable by everyone with tracker access. Do not put secrets, credentials, tokens, connection strings, customer identifiers, or personal data in them. If a decision depends on a secret, cite only where it lives, such as a secret manager entry or an environment variable, and write `[redacted: kind]` where the value would go; never paste the value itself.
+
 **Where the map, its child tickets, blocking, and frontier queries physically live is tracker-specific.** The issue tracker should have been provided to you. If not, tell the user to run `/setup-skills`. Consult the tracker doc's "Wayfinding operations" section for how _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker.
 
 ### The map body

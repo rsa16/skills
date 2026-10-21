@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Compact the current conversation into a durable handoff document another agent can continue from.
+description: Write a durable handoff document another agent can continue from.
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---

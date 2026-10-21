@@ -75,6 +75,8 @@ Flag an issue or PR as security-sensitive when it touches any of:
 - secrets or credentials
 - a third-party integration
 
+This list is the routing authority for security-sensitive work: other skills that name these surfaces defer to it.
+
 A security-sensitive flag defaults the state to `ready-for-human`, even when the work looks small, reproducible, and fully specified. An AFK agent does not take it by default.
 
 The only exception is a brief that explicitly constrains the sensitive surface: it names the boundary the work stays inside, explains why the security exposure is unchanged, and rules out the adjacent sensitive paths. Treat that constraint as a claim to verify against the diff, not as a label to accept. When in doubt, keep `ready-for-human` and state what a human needs to decide.
@@ -130,6 +132,8 @@ Do not recommend `ready-for-agent` until every box passes:
 - [ ] **Scoped**: one coherent change with a named boundary. Unrelated fixes are separate issues.
 - [ ] **Acceptance criteria**: each criterion is specific, testable, and independently verifiable.
 - [ ] **Verification commands**: the brief names exact commands and the expected result for each.
+- [ ] **Constraints**: the brief names dependencies, public contracts, migrations, and the files or modules the agent must not touch.
+- [ ] **Stop and report**: the brief says when to stop and report instead of expanding scope.
 - [ ] **No unresolved product decision**: the behavior is decided. A remaining question means `needs-info` or `ready-for-human`, not `ready-for-agent`.
 
 If an item fails, say which one and choose the state that matches: `needs-info` when the reporter can answer it, `ready-for-human` when only the maintainer or a judgment call can.

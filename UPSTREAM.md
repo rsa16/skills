@@ -18,7 +18,7 @@ Anything not listed as forked is vendored.
 | Path | Why it diverged |
 | --- | --- |
 | `skills/engineering/ask-skills/` | Upstream `ask-matt`. Renamed, de-branded, and extended with the beta and one-off skills that upstream's router does not cover. |
-| `skills/engineering/setup-skills/` | Upstream `setup-matt-pocock-skills`. Renamed and de-branded. |
+| `skills/engineering/setup-skills/` | Upstream `setup-matt-pocock-skills`. Renamed, de-branded, and narrowed to repo-context scope: issue tracker, triage labels, and domain docs, with harness work pointed at `setup-harness` before the smoke test. Seeds `docs/domain.md` plus the "Respect the domain rules" consumer rule, and runs an existing check command without creating harness instructions. |
 | `skills/engineering/code-review/` | Evidence discipline, severity and merge recommendation, working-tree mode, missing-spec fallback. |
 | `skills/engineering/implement/` | Rewritten as the orchestrator: investigation, planning, TDD, verification, review, reporting, and stop conditions. |
 | `skills/engineering/implement-spec/` | Safe concurrency, touch-set map, per-ticket verification, progress record, human approval gate. |

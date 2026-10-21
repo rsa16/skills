@@ -53,8 +53,12 @@ When your output names a domain concept (in an issue title, a refactor proposal,
 
 If the concept you need isn't in the glossary yet, that's a signal: either you're inventing language the project doesn't use (reconsider) or there's a real gap (note it for `/domain-modeling`).
 
+## Respect the domain rules
+
+When `docs/domain.md` exists, treat its invariants as constraints on any proposal, refactor, test, or ticket you write. If your output would break an invariant, say so and point at the entry plus the ADR or ticket it cites. Do not silently override it. New invariants are recorded through `/domain-modeling`, not added to the glossary.
+
 ## Flag ADR conflicts
 
 If your output contradicts an existing ADR, surface it explicitly rather than silently overriding:
 
-> _Contradicts ADR-0007 (event-sourced orders), but worth reopening because…_
+> _Contradicts ADR-0007 (event-sourced orders), but worth reopening because..._
