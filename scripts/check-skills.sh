@@ -40,13 +40,27 @@ read_frontmatter() {
 }
 
 # Print the value of a top-level frontmatter key. Only the first match is used.
+# A block scalar (`|`, `|-`, `|+`, `>`, `>-`, `>+`) yields its non-empty
+# indented continuation lines, so a present but empty block reads as empty.
 frontmatter_value() {
   printf '%s\n' "$1" | awk -v key="$2" '
     index($0, key ":") == 1 {
       value = substr($0, length(key) + 2)
       sub(/^[[:space:]]+/, "", value)
       sub(/[[:space:]]+$/, "", value)
+      if (value ~ /^[|>][-+]?$/) {
+        block = 1
+        next
+      }
       print value
+      exit
+    }
+    block {
+      if ($0 ~ /^[[:space:]]*$/) next
+      if ($0 ~ /^[[:space:]]+[^[:space:]]/) {
+        print $0
+        next
+      }
       exit
     }
   '

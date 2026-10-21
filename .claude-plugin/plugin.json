@@ -1,6 +1,6 @@
 {
   "name": "rsa16-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Personal agent skills for engineering work: grilling, specs, tickets, TDD, review, architecture, and the writing tools around them.",
   "author": {
     "name": "Rehan Ali"
@@ -25,15 +25,19 @@
     "./skills/engineering/implement",
     "./skills/engineering/implement-spec",
     "./skills/engineering/improve-codebase-architecture",
+    "./skills/engineering/plan-change",
     "./skills/engineering/pr",
     "./skills/engineering/prototype",
     "./skills/engineering/research",
     "./skills/engineering/retro",
+    "./skills/engineering/security-review",
+    "./skills/engineering/setup-harness",
     "./skills/engineering/setup-skills",
     "./skills/engineering/tdd",
     "./skills/engineering/to-spec",
     "./skills/engineering/to-tickets",
     "./skills/engineering/triage",
+    "./skills/engineering/verify-change",
     "./skills/engineering/wayfinder",
     "./skills/engineering/wizard",
     "./skills/misc/git-guardrails-claude-code",

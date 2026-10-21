@@ -70,13 +70,14 @@ Pin action versions, keep tokens in CI secrets, and make both jobs blocking. If 
 
 ## 5. Time the hook
 
-Run the hook once to warm it, then time a second run on a realistic staged change:
+Run the hook once to warm it, then time a second run on a realistic staged change, using the command for the detected manager:
 
-```sh
-time .husky/pre-commit
-```
+- Husky: `time .husky/pre-commit`
+- pre-commit framework: `time pre-commit run --hook-stage pre-commit`
+- Lefthook: `time lefthook run pre-commit`
+- Raw Git hook: `time .git/hooks/pre-commit`
 
-Use a budget of about 5 seconds. Record the measured time. If the hook exceeds it, demote the slowest step (usually the typecheck) to pre-push or CI, then re-time. Hook time is a design constraint, not an afterthought.
+The Husky file above is only an example. Use a budget of about 5 seconds. Record the measured time. If the hook exceeds it, demote the slowest step (usually the typecheck) to pre-push or CI, then re-time. Hook time is a design constraint, not an afterthought.
 
 ## 6. Verify without touching unrelated work
 

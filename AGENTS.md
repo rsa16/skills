@@ -17,7 +17,7 @@ Every skill is a directory containing `SKILL.md`, and usually `agents/openai.yam
 - Every `SKILL.md` has `name` (matching its directory name) and `description` frontmatter.
 - Every skill is either **user-invoked** (`disable-model-invocation: true` plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml`) or **model-invoked** (neither). A skill must be consistent across harnesses. Rationale and phrasing rules: [.agents/invocation.md](./.agents/invocation.md).
 - `description` differs by class. User-invoked: a one-line summary for a human reading a slash-command list, no trigger lists. Model-invoked: rich trigger phrasing ("Use when the user wants..., mentions..., asks...") so auto-invocation fires.
-- Every skill appears in its bucket `README.md`. User-reachable skills also appear in [`ask-skills`](./skills/engineering/ask-skills/SKILL.md). When you add, rename, or remove one, update both: a router that never mentions a skill, or still routes to a dead one, is worse than no router.
+- Every skill appears in its bucket `README.md` and in [`ask-skills`](./skills/engineering/ask-skills/SKILL.md). When you add, rename, or remove one, update both: a router that never mentions a skill, or still routes to a dead one, is worse than no router.
 - Cross-skill dependencies are an instruction to call the Skill tool by name (`Call the Skill tool with "grilling"`), not a path-style link. A user-invoked skill cannot be called that way, so point the human at it instead.
 - Run `./scripts/link-skills.sh` after adding, renaming, or removing a skill.
 - No em-dashes in prose. Upstream files already follow this, so it keeps upstream diffs honest about what actually changed.

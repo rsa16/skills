@@ -52,7 +52,7 @@ Inventory:
 
 Report what you found as a short table: area, what exists, and the gap against the contract. Include what is already healthy; this skill fills gaps, it does not rewrite a working harness.
 
-Stop and ask if the repo has no lockfile, conflicting package managers, an unclear CI provider, or uncommitted changes that overlap the files you would edit.
+Stop and ask if a dependency manifest declares external dependencies but its lockfile or package manager cannot be determined, if package managers conflict, if the CI provider is unclear, if a required tool cannot be installed, or if uncommitted changes overlap the files you would edit. When the repo declares no external dependencies, including when there is no dependency manifest or lockfile at all, record "no external dependencies", skip the dependency audit, and continue with the language-native setup and checks.
 
 ### 2. Propose and confirm
 
@@ -161,8 +161,8 @@ Run the harness. Do not report success from inspection alone.
 
 1. **Fresh clone**: clone the repo to a temporary directory and run the install command there, then the check command. This is the actual completion test. If install needs credentials, private registries, or a large download, run it in the current tree and state exactly what the fresh clone could not prove.
 2. **Full check**: run the check command in the working tree and record the exit code and summary.
-3. **Hooks**: stage a deliberately unformatted temporary file and run the hook. Confirm it fixes only staged files, stages nothing new, and finishes fast. Remove the temporary file and unstage it afterward.
-4. **Secret scan and audit**: run both commands and record the result, including any baseline.
+3. **Hooks**: stage a deliberately unformatted temporary file and run the hook. With an auto-fixing formatter, confirm it fixes only that staged file, stages nothing new, and finishes fast. Without one, confirm the hook reports the problem as a pure check without modifying the file or staging anything. In both cases the hook must never stage work the user did not choose. Remove the temporary file and unstage it afterward.
+4. **Secret scan and audit**: run both commands and record the result, including any baseline. Skip the audit only when there are no external dependencies, and record that.
 5. **CI config**: validate the workflow syntax with the provider's checker or `actionlint` when available. A YAML parse is the minimum.
 6. **CI result**: push a branch or open a pull request only with approval. Completion requires observing CI run the same commands green. If you cannot push, say CI was not observed and list it as unverified.
 
