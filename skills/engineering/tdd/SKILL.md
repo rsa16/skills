@@ -5,7 +5,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 # Test-Driven Development
 
-TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
+TDD is the red → green → refactor loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
 
@@ -34,5 +34,10 @@ When the shape of that interface is itself in question (how deep the module is, 
 ## Rules of the loop
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
+- **Watch the red fail for the right reason.** Before touching the implementation, read the failure. It must fail on the assertion or error you intended, not on setup, a typo, a missing import, or an unrelated error. A red that fails for another reason proves nothing about the behaviour; fix the test first.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+- **Green, then refactor.** Once the test passes, take a short, timeboxed pass over the code you just wrote, limited to the current seam: remove duplication, clarify names, align with local conventions. No new behaviour, no new tests, and no unrelated cleanup. If a cleanup crosses the seam, note it and leave it for review. Re-run the focused tests afterwards; they must stay green.
+- **Never weaken a test to get green.** Do not relax an assertion, change the expected value to match the output, skip, mark expected-failure, or delete a test because it fails. A requirement change goes to the human: the test encodes a requirement you do not own. Do not edit test and code together just to agree.
+- **Determinism.** Pin time, seed randomness, and isolate the filesystem and network: use a temp directory per test, inject or fake the boundary, and avoid sleeps as synchronisation. A flaky test is a finding, so stop and fix it rather than retrying.
+- **Cover the edges.** For each seam, cover the failure path (invalid input, downstream error, timeout, empty result) and the boundaries (empty, one, maximum, just over the limit, duplicates), not only the happy path. For critical logic, test the tests: break the implementation deliberately, confirm the test fails, then revert. A test that stays green was not testing the behaviour.
+- **Close with the full suite.** Run the focused file during the cycle, then the full suite before calling the change done. Passing at one seam does not prove you left the others intact.

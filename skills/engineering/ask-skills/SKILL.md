@@ -22,12 +22,14 @@ The route most work travels. You have an idea and want it built.
    - **`/prototype`** to answer the question with throwaway code,
    - **`/handoff`** back what you learned, and reference it from the original idea thread.
 3. **Branch: is this a multi-session build?**
-   - **Yes** → **`/to-spec`** (turn the thread into a spec), then **`/to-tickets`** to split it into tracer-bullet tickets, each declaring its **blocking edges**. Then work the tickets one of two ways:
-     - **`/implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.
+   - **Yes** → **`/to-spec`** (turn the thread into a spec), then **`/to-tickets`** to split it into tracer-bullet tickets, each declaring its **blocking edges**. Before implementing a settled ticket, **`/plan-change`** turns it into a read-only, code-grounded plan: it restates the acceptance criteria, reads the module, its tests, callers, nearest analogue, glossary and ADRs, names the touch set, and proposes the smallest approach with its seams, verification commands, risks and open questions. It's model-invoked, so the agent reaches for it on multi-file or consequential changes; a trivial change can state its touch set and verification commands inline. Then work the tickets one of two ways:
+     - **`/implement`** per ticket, **`/clear`ing context between each one**. It investigates the module, tests, callers, nearest analogue, glossary and ADRs, plans the touch set, builds test-first, verifies, reviews, reports, and commits, invoking `/plan-change` itself for multi-file or consequential work. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.
      - **`/implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer subagents across the ready **frontier** in parallel, and lands everything on one **integration branch**. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.
    - **No** → **`/implement`** right here, in the same context window.
 
-   Either way, the code gets built by driving **`/tdd`** (one red-green slice at a time) and closes out with **`/code-review`**, a two-axis review (Standards + Spec) of the diff. `/implement` runs both per ticket; `/implement-spec`'s implementers each drive `/tdd`, and it runs one `/code-review` over the integration branch. Reach for **`/tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`/code-review`** on its own whenever you want to review a branch or PR against a fixed point.
+   Either way, the code gets built by driving **`/tdd`** (one red-green slice at a time) and closes out with **`/verify-change`**, which records a verification matrix of commands and observed results before **`/code-review`**, a two-axis review (Standards + Spec) of the diff. `/implement` runs that whole sequence per ticket, from investigation and planning through report and commit; `/implement-spec`'s implementers each drive `/tdd`, and it runs `/verify-change` and one `/code-review` over the integration branch. Reach for **`/tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`/code-review`** on its own whenever you want to review a branch or PR against a fixed point.
+
+   When the change touches authentication, payments, PII, uploads, deserialization, SQL, shell execution, secrets, or a third-party integration, run **`/security-review`** beside **`/code-review`**. It is a dedicated security pass over the same change: trust boundaries, identity, data, secrets, dependencies, and irreversible operations, with severity, exploit scenario, evidence, and a focused correction for every finding. It leaves correctness and style to `/code-review`.
 
    When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
 
@@ -96,7 +98,7 @@ Off the main flow entirely.
 
 Kept here, but no flow routes to them. Reach for one directly when the job is specifically setup work.
 
-- **`/setup-pre-commit`**: Husky, lint-staged, Prettier, type checking and tests on commit.
+- **`/setup-pre-commit`**: fast staged-file format, lint, and typecheck; detects the existing formatter, with full tests, secret scanning, and dependency audit in CI or pre-push.
 - **`/git-guardrails-claude-code`**: hooks that block destructive git commands before they run.
 - **`/scaffold-exercises`**: course-material scaffolding that passes the repo's linting.
 - **`/migrate-to-shoehorn`**: replace `as` assertions in tests with @total-typescript/shoehorn.
@@ -104,3 +106,5 @@ Kept here, but no flow routes to them. Reach for one directly when the job is sp
 ## Precondition
 
 **`/setup-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
+
+**`/setup-harness`**: run before feature work to establish the repo's engineering harness: one install command, one check command, CI, fast hooks, secret scanning, dependency audit, branch protection guidance, `AGENTS.md`, and `docs/agents/verification.md`. Use it once per repo, after `/setup-skills`.

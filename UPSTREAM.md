@@ -19,17 +19,20 @@ Anything not listed as forked is vendored.
 | --- | --- |
 | `skills/engineering/ask-skills/` | Upstream `ask-matt`. Renamed, de-branded, and extended with the beta and one-off skills that upstream's router does not cover. |
 | `skills/engineering/setup-skills/` | Upstream `setup-matt-pocock-skills`. Renamed and de-branded. |
-| `skills/engineering/code-review/` | Skill-id rename only. |
-| `skills/engineering/implement-spec/` | Skill-id rename only. |
-| `skills/engineering/to-spec/` | Skill-id rename only. |
-| `skills/engineering/to-tickets/` | Skill-id rename only. |
+| `skills/engineering/code-review/` | Evidence discipline, severity and merge recommendation, working-tree mode, missing-spec fallback. |
+| `skills/engineering/implement/` | Rewritten as the orchestrator: investigation, planning, TDD, verification, review, reporting, and stop conditions. |
+| `skills/engineering/implement-spec/` | Safe concurrency, touch-set map, per-ticket verification, progress record, human approval gate. |
+| `skills/engineering/to-spec/` | Verifiable outcomes, non-functional/security/migration/verification/rollback template. |
+| `skills/engineering/to-tickets/` | Verification, definition of done, risk, touch set, stop conditions. |
 | `skills/engineering/triage/` | Skill-id rename only. |
 | `skills/engineering/wayfinder/` | Skill-id rename only. |
+| `skills/engineering/tdd/` | Resolves the refactor contradiction and adds test-integrity rules. |
 | `skills/engineering/README.md` | Rewritten first line, keeps the upstream skill list. |
 | `skills/misc/README.md` | Reworded promotion note. |
+| `skills/misc/setup-pre-commit/` | Fast staged-file hook, formatter detection, and CI secret and dependency checks. |
 | `.agents/invocation.md` | Skill-id rename only. |
 
-The six "skill-id rename only" skills are mechanical: the only difference is the `setup-matt-pocock-skills` and `ask-matt` strings. `scripts/upstream-ids.sh` re-applies that rewrite, so they can be treated as vendored during a sync.
+Only `triage`, `wayfinder`, and `.agents/invocation.md` are mechanical renames: the only difference is the `setup-matt-pocock-skills` and `ask-matt` strings. `scripts/upstream-ids.sh` re-applies that rewrite, so those three paths can be treated as vendored during a sync. The other forked paths above carry substantive divergence and must be hand-ported.
 
 ## Syncing
 
@@ -40,9 +43,9 @@ The six "skill-id rename only" skills are mechanical: the only difference is the
 Then take the vendored paths worth having:
 
 ```bash
-git checkout upstream/main -- skills/engineering/tdd
+git checkout upstream/main -- skills/engineering/diagnosing-bugs
 ./scripts/upstream-ids.sh           # re-apply the local renames, no-op if none
-git add -A && git commit -m "chore: sync tdd from upstream <sha>"
+git add -A && git commit -m "chore: sync diagnosing-bugs from upstream <sha>"
 ```
 
 If upstream changes a forked path, read the diff instead:
