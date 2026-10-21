@@ -24,15 +24,22 @@ Anything not listed as forked is vendored.
 | `skills/engineering/implement-spec/` | Safe concurrency, touch-set map, per-ticket verification, progress record, human approval gate. |
 | `skills/engineering/to-spec/` | Verifiable outcomes, non-functional/security/migration/verification/rollback template. |
 | `skills/engineering/to-tickets/` | Verification, definition of done, risk, touch set, stop conditions. |
-| `skills/engineering/triage/` | Skill-id rename only. |
-| `skills/engineering/wayfinder/` | Skill-id rename only. |
+| `skills/engineering/triage/` | Skill-id rename plus severity and priority, security-sensitive routing, a definition of ready, and richer agent briefs. |
+| `skills/engineering/wayfinder/` | Skill-id rename plus a human approval gate, charting budget, stop condition, and risk register. |
 | `skills/engineering/tdd/` | Resolves the refactor contradiction and adds test-integrity rules. |
-| `skills/engineering/README.md` | Rewritten first line, keeps the upstream skill list. |
+| `skills/engineering/codebase-design/` | Explicit contracts, one-way dependency direction, and a god-module guard on top of the deep-module vocabulary. |
+| `skills/engineering/domain-modeling/` | `docs/domain.md` for invariants and business rules, kept separate from the vocabulary-only `GLOSSARY.md`. |
+| `skills/engineering/pr/` | Checks with observed results, how to review, rollback, security, and scope sections. |
+| `skills/engineering/research/` | Source hierarchy, citation rule, confidence, conflict handling, negative findings, redaction, stop condition, and output template. |
+| `skills/engineering/retro/` | Session metrics, proof that a proposed guardrail fails on the old mistake, action items with an owner and date, and follow-up. |
+| `skills/productivity/handoff/` | Durable ten-section template: goal and state, decisions, failed attempts, open questions, artifacts by reference, commands, verification, next steps, suggested skills, redactions. |
+| `skills/engineering/README.md` | Rewritten first line and updated Phase 3 summaries, keeps the upstream skill list. |
+| `skills/productivity/README.md` | Updated the `handoff` summary line to match the durable template. |
 | `skills/misc/README.md` | Reworded promotion note. |
 | `skills/misc/setup-pre-commit/` | Fast staged-file hook, formatter detection, and CI secret and dependency checks. |
 | `.agents/invocation.md` | Skill-id rename only. |
 
-Only `triage`, `wayfinder`, and `.agents/invocation.md` are mechanical renames: the only difference is the `setup-matt-pocock-skills` and `ask-matt` strings. `scripts/upstream-ids.sh` re-applies that rewrite, so those three paths can be treated as vendored during a sync. The other forked paths above carry substantive divergence and must be hand-ported.
+Only `.agents/invocation.md` is a mechanical rename: the only difference is the `setup-matt-pocock-skills` and `ask-matt` strings. `scripts/upstream-ids.sh` re-applies that rewrite, so that path can be treated as vendored during a sync. The other forked paths above carry substantive divergence and must be hand-ported.
 
 ## Syncing
 
