@@ -44,6 +44,43 @@ These are canonical role names. The actual label strings used in the issue track
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time; flag transitions that look unusual and ask before proceeding.
 
+## Severity and priority
+
+Severity and priority are separate judgements, and a recommendation names both:
+
+- **Severity** is the impact if the issue is left unfixed.
+  - `critical`: data loss, security exposure, or a core flow is unusable with no workaround.
+  - `high`: a core flow is broken, or the workaround is expensive.
+  - `medium`: a real defect or gap with a reasonable workaround.
+  - `low`: cosmetic, a minor inconvenience, or a narrow edge case.
+- **Priority** is how soon the work should happen relative to everything else.
+  - `P0`: drop everything; an active incident or a blocked release.
+  - `P1`: next up; the current milestone needs it.
+  - `P2`: scheduled; important but not urgent.
+  - `P3`: someday; no commitment.
+
+A bug can be high severity and low priority, or the reverse. Do not collapse the two into one number. For a PR, rate the defect or gap in the diff on the same scales.
+
+## Security-sensitive work
+
+Flag an issue or PR as security-sensitive when it touches any of:
+
+- authentication or authorization
+- payments or billing
+- PII or other sensitive data
+- file uploads or parsing untrusted input
+- deserialization
+- SQL or other query construction
+- shell or process execution
+- secrets or credentials
+- a third-party integration
+
+A security-sensitive flag defaults the state to `ready-for-human`, even when the work looks small, reproducible, and fully specified. An AFK agent does not take it by default.
+
+The only exception is a brief that explicitly constrains the sensitive surface: it names the boundary the work stays inside, explains why the security exposure is unchanged, and rules out the adjacent sensitive paths. Treat that constraint as a claim to verify against the diff, not as a label to accept. When in doubt, keep `ready-for-human` and state what a human needs to decide.
+
+State the flag and its reason in the recommendation, and carry it into the brief.
+
 ## Invocation
 
 The maintainer invokes `/triage` and describes what they want in natural language. Interpret the request and act. Examples:
@@ -69,15 +106,15 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 
 1. **Gather context.** Read the full issue or PR (body, comments, labels, author, dates; for a PR, the diff too). Parse any prior triage notes so you don't re-ask resolved questions. Explore the codebase using the project's domain glossary, respecting ADRs in the area. Run two checks against the codebase: (a) **redundancy**: search for an existing implementation of the requested behavior by domain concept (not just the request's wording), and report where you looked. If found, it's an already-implemented `wontfix` (step 5). (b) **prior rejection**: read `.out-of-scope/*.md` and surface any that resembles this request.
 
-2. **Recommend.** Tell the maintainer your category and state recommendation with reasoning, plus a brief codebase summary relevant to the request (including whether it's already implemented). Wait for direction.
+2. **Recommend.** Tell the maintainer your category, state, severity, and priority recommendation, with a one-line reason for each, plus whether the security-sensitive flag applies and why. Include a brief codebase summary relevant to the request (including whether it's already implemented). Wait for direction.
 
 3. **Verify the claim.** Before any grilling, check that the claim holds up. For a bug, reproduce it from the reporter's steps. For a PR, confirm the diff does what it claims: check it out, run the relevant tests or commands. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a much stronger agent brief.
 
 4. **Grill (if needed).** If the request needs fleshing out, call the Skill tool twice, for "grilling" and "domain-modeling", and grill it into shape a round of questions at a time, sharpening domain terms and updating `GLOSSARY.md`/ADRs inline as decisions land.
 
 5. **Apply the outcome:**
-   - `ready-for-agent`: post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)).
-   - `ready-for-human`: same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
+   - `ready-for-agent`: every item in the definition-of-ready checklist below must pass, and the security-sensitive flag must be off or explicitly constrained by the brief. Post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)).
+   - `ready-for-human`: same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing, or a security-sensitive surface).
    - `needs-info`: post triage notes (template below).
    - For `wontfix`, close the issue, with the comment depending on *why*:
      - **Already implemented**: the change already exists in the codebase. Point to where it lives; do **not** write to `.out-of-scope/` (that KB is for *rejected* requests, not built ones).
@@ -85,9 +122,21 @@ Show counts and a one-line summary per item. Let the maintainer pick.
      - **Rejected (enhancement)**: write to `.out-of-scope/`, link to it from a comment, then close ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
    - `needs-triage`: apply the role. Optional comment if there's partial progress.
 
+## Definition of ready
+
+Do not recommend `ready-for-agent` until every box passes:
+
+- [ ] **Reproducible**: for a bug, the reporter's steps reproduce the failure, or the failing behavior is pinned down another way. For an enhancement or PR, the gap is concrete.
+- [ ] **Scoped**: one coherent change with a named boundary. Unrelated fixes are separate issues.
+- [ ] **Acceptance criteria**: each criterion is specific, testable, and independently verifiable.
+- [ ] **Verification commands**: the brief names exact commands and the expected result for each.
+- [ ] **No unresolved product decision**: the behavior is decided. A remaining question means `needs-info` or `ready-for-human`, not `ready-for-agent`.
+
+If an item fails, say which one and choose the state that matches: `needs-info` when the reporter can answer it, `ready-for-human` when only the maintainer or a judgment call can.
+
 ## Quick state override
 
-If the maintainer says "move #42 to ready-for-agent", trust them and apply the role directly. Confirm what you're about to do (role changes, comment, close), then act. Skip grilling. If moving to `ready-for-agent` without a grilling session, ask whether they want to write an agent brief.
+If the maintainer says "move #42 to ready-for-agent", trust them and apply the role directly. Confirm what you're about to do (role changes, comment, close), then act. Skip grilling. If moving to `ready-for-agent` without a grilling session, ask whether they want to write an agent brief. If the security-sensitive flag applies, state it and get explicit confirmation before applying `ready-for-agent`.
 
 ## Needs-info template
 
