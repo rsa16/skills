@@ -21,7 +21,21 @@ Every skill is a directory containing `SKILL.md`, and usually `agents/openai.yam
 - Cross-skill dependencies are an instruction to call the Skill tool by name (`Call the Skill tool with "grilling"`), not a path-style link. A user-invoked skill cannot be called that way, so point the human at it instead.
 - Run `./scripts/link-skills.sh` after adding, renaming, or removing a skill.
 - No em-dashes in prose. Upstream files already follow this, so it keeps upstream diffs honest about what actually changed.
-- There is no `docs/` tree here. Upstream keeps one hand-written page per skill; this repo does not, so don't invent pages or add doc-sync steps.
+- `docs/agents/` holds repo-level agent configuration written by `setup-skills`. There is no per-skill `docs/` tree: upstream keeps one hand-written page per skill, this repo does not, so don't invent skill pages or add doc-sync steps.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues on `rsa16/skills`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage roles map directly to labels of the same name. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
 
 ## Upstream
 
