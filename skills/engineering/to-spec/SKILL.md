@@ -16,7 +16,9 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below. Prefer the smallest set of prioritised outcomes that makes the change decidable. Length is not a quality signal. For every acceptance criterion, state the evidence that would prove it, and make sure an independent reviewer could check it without trusting the author or reading the implementation. Record assumptions, risks, and deferrals with the conditions that would trigger them.
+
+4. Check the spec against the template before publishing: every acceptance criterion is independently verifiable, every deferral has a trigger, and verification and rollback are present. If a section does not apply, say so rather than padding it. Then publish the spec to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
 <spec-template>
 
@@ -28,17 +30,37 @@ The problem that the user is facing, from the user's perspective.
 
 The solution to the problem, from the user's perspective.
 
-## User Stories
+## Prioritised Outcomes
 
-A LONG, numbered list of user stories. Each user story should be in the format of:
+A short, prioritised list of observable outcomes, highest priority first. Each outcome describes a change for a user or system that can be seen or measured, not an implementation task. Use user story form only when it makes the actor or benefit clearer:
 
-1. As an <actor>, I want a <feature>, so that <benefit>
+1. As an <actor>, I want <feature>, so that <benefit>
 
 <user-story-example>
 1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
 </user-story-example>
 
-This list of user stories should be extremely extensive and cover all aspects of the feature.
+State how each outcome can be observed. Stop when the change is decidable; omit low-value variants and repetitions.
+
+## Acceptance Criteria
+
+A prioritised list, highest priority first. Every criterion must be independently verifiable: a reviewer can confirm it from the stated evidence without trusting the author or reading the implementation. State the observable result, not the implementation step.
+
+- [ ] <criterion>, verified by <command, test, or observation>
+
+If a criterion cannot be checked independently, rewrite it or remove it. The criteria are the contract; implementation decisions explain how the change meets them.
+
+## Non-Functional Requirements
+
+The measurable constraints that matter for this change: performance, reliability, accessibility, observability, compatibility, and operability. State limits and the conditions under which they apply. If there are none beyond the existing baseline, say so.
+
+## Security and Authorization Boundaries
+
+Who may perform which actions, on which resources, and under which conditions. Cover trust boundaries, authentication and authorization, secrets, sensitive data, dependencies, and irreversible operations. State what is explicitly out of bounds.
+
+## Data and Migration Notes
+
+Data created, read, changed, retained, or deleted; schema and event changes; backfill and migration order; compatibility during rollout; and data-loss risk. State whether the migration is reversible. If there are no data changes, say so.
 
 ## Implementation Decisions
 
@@ -56,17 +78,27 @@ Do NOT include specific file paths or code snippets. They may end up being outda
 
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
 
-## Testing Decisions
+## Assumptions and Risks
 
-A list of testing decisions that were made. Include:
+Assumptions the spec relies on, with the evidence that supports them, and the risk if each is wrong. Name the condition that would invalidate the spec and what to do then. Record open questions only when they block a decision.
 
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
+## Verification Plan
 
-## Out of Scope
+How each acceptance criterion will be proven, and at which level: static check, focused test, integration, runtime, or manual inspection. Use the highest existing seam. Describe what makes a good test (external behavior, not implementation details), which modules will be tested, and prior art for those tests.
 
-A description of the things that are out of scope for this spec.
+| Acceptance criterion | Verification and evidence |
+| --- | --- |
+| <criterion> | <exact command, test, or observation and the result it must show> |
+
+State what cannot be verified and why. A failing or skipped check blocks completion unless the spec explains why it cannot run.
+
+## Rollback
+
+How to undo or disable the change if it fails: revert, feature flag, migration down, restore, or data repair. State what rollback cannot recover and whether it is safe after data has been written. If rollback is impossible, say so.
+
+## Out of Scope and Deferrals
+
+What this spec does not cover. For each deferred item, record the condition that would trigger it, for example "Defer X until Y" or "Revisit when Z". A deferral without a trigger is an open risk, not a decision.
 
 ## Further Notes
 
