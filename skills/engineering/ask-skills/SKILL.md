@@ -16,30 +16,30 @@ A **flow** is a path through the skills. Most paths run along one **main flow**,
 
 The route most work travels. You have an idea and want it built.
 
-1. **Sharpen the idea.** In a working directory, start with [grill-with-docs](../grill-with-docs/SKILL.md): a relentless interview that records `GLOSSARY.md` and ADRs as it goes. With no working directory, use the stateless `grill-me` under Standalone.
+1. **Sharpen the idea.** In a working directory, start with `/grill-with-docs` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md)): a relentless interview that records `GLOSSARY.md` and ADRs as it goes. With no working directory, use the stateless `/grill-me` under Standalone.
 
 2. **Answer what conversation cannot.** A question that needs a runnable answer (state, business logic, a UI you must see) goes through a prototype. A prototype lives in its own directory, so bridge both directions with a handoff.
-   - [prototype](../prototype/SKILL.md): build throwaway code that answers one design question.
-   - [handoff](../../productivity/handoff/SKILL.md): write the portable file that carries the question out and the answer back.
+   - `/prototype` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/prototype/SKILL.md)): build throwaway code that answers one design question.
+   - `/handoff` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/productivity/handoff/SKILL.md)): write the portable file that carries the question out and the answer back.
 
 3. **Choose the build shape.**
    - **Multi-session build:**
-     - [to-spec](../to-spec/SKILL.md): turn the thread into a published spec.
-     - [to-tickets](../to-tickets/SKILL.md): split the spec into tracer-bullet tickets with blocking edges.
-   - **Before a settled ticket:** [plan-change](../plan-change/SKILL.md) restates the acceptance criteria and produces a read-only, code-grounded plan with the touch set, seams, verification commands, and risks.
+     - `/to-spec` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/to-spec/SKILL.md)): turn the thread into a published spec.
+     - `/to-tickets` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/to-tickets/SKILL.md)): split the spec into tracer-bullet tickets with blocking edges.
+   - **Before a settled ticket:** `/plan-change` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/plan-change/SKILL.md)) restates the acceptance criteria and produces a read-only, code-grounded plan with the touch set, seams, verification commands, and risks.
    - **Work the tickets:**
-     - [implement](../implement/SKILL.md): build one ticket end to end, clearing context between tickets.
-     - [implement-spec](../implement-spec/SKILL.md): run the whole spec as a parallel task graph on one integration branch.
-   - **Single-session build:** use `implement` in the current context.
+     - `/implement` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/implement/SKILL.md)): build one ticket end to end, clearing context between tickets.
+     - `/implement-spec` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/implement-spec/SKILL.md)): run the whole spec as a parallel task graph on one integration branch.
+   - **Single-session build:** use `/implement` in the current context.
 
 4. **Build, prove, and review.**
-   - [tdd](../tdd/SKILL.md): one red-green slice at a time at an agreed public seam.
-   - [verify-change](../verify-change/SKILL.md): record a verification matrix of exact commands and observed results before declaring work done.
-   - [code-review](../code-review/SKILL.md): review the diff on Standards and Spec with severity, evidence, and a merge recommendation.
-   - [security-review](../security-review/SKILL.md): run the security pass beside code review when the change touches auth, payments, PII, uploads, deserialization, SQL, shell execution, secrets, or a third-party integration.
-   - [pr](../pr/SKILL.md): shape the PR body with checks, review order, rollback, security, and scope.
+   - `/tdd` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/tdd/SKILL.md)): one red-green slice at a time at an agreed public seam.
+   - `/verify-change` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/verify-change/SKILL.md)): record a verification matrix of exact commands and observed results before declaring work done.
+   - `/code-review` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/code-review/SKILL.md)): review the diff on Standards and Spec with severity, evidence, and a merge recommendation.
+   - `/security-review` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/security-review/SKILL.md)): run the security pass beside code review when the change touches authentication or authorization, payments or billing, PII or other sensitive data, file uploads or parsing untrusted input, deserialization, SQL or other query construction, shell or process execution, secrets or credentials, or a third-party integration. `/triage` holds the canonical surface list and is the routing authority for security-sensitive work.
+   - `/pr` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/pr/SKILL.md)): shape the PR body with checks, review order, rollback, security, and scope.
 
-5. **Close the loop.** [retro](../retro/SKILL.md): propose measurable changes to the agent's environment, not the code, and prove a new guardrail catches the old mistake.
+5. **Close the loop.** `/retro` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/retro/SKILL.md)): propose measurable changes to the agent's environment, not the code, and prove a new guardrail catches the old mistake.
 
 ### Context hygiene
 
@@ -51,22 +51,22 @@ The limit is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smar
 
 A starting situation that generates work, then merges onto the main flow.
 
-- **Bugs and requests piling up** → [triage](../triage/SKILL.md): move incoming issues through triage roles and produce agent-ready briefs; do not triage tickets that `to-tickets` produced.
-- **Something's broken** → [diagnosing-bugs](../diagnosing-bugs/SKILL.md): build a tight red feedback loop, diagnose, then fix with a regression test; run `retro` after the fix, and use `improve-codebase-architecture` when the real finding is a missing seam.
-- **A huge, foggy effort** → [wayfinder](../wayfinder/SKILL.md): chart a shared map of decision tickets and resolve them until the way is clear; it hands off to `to-spec`, not straight to `implement`.
+- **Bugs and requests piling up** → `/triage` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/triage/SKILL.md)): move incoming issues through triage roles and produce agent-ready briefs; do not triage tickets that `to-tickets` produced.
+- **Something's broken** → `/diagnosing-bugs` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md)): build a tight red feedback loop, diagnose, then fix with a regression test; run `retro` after the fix, and use `improve-codebase-architecture` when the real finding is a missing seam.
+- **A huge, foggy effort** → `/wayfinder` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/wayfinder/SKILL.md)): chart a shared map of decision tickets and resolve them until the way is clear; it hands off to `to-spec`, not straight to `implement`.
 
 ## Codebase health
 
 Not feature work, just upkeep.
 
-- [improve-codebase-architecture](../improve-codebase-architecture/SKILL.md): surface deepening opportunities; taking one into the main flow at `/grill-with-docs` starts the work, with `codebase-design` as the bench.
+- `/improve-codebase-architecture` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md)): surface deepening opportunities; taking one into the main flow at `/grill-with-docs` starts the work, with `codebase-design` as the bench.
 
 ## Vocabulary underneath
 
 Two model-invoked references that run beneath the other skills, each the single source of truth for its vocabulary. Reach for them when the **words**, not the process, are the problem.
 
-- [domain-modeling](../domain-modeling/SKILL.md): sharpen domain language, keep `GLOSSARY.md` clean, and record invariants and hard-to-reverse decisions.
-- [codebase-design](../codebase-design/SKILL.md): the deep-module vocabulary for interfaces, seams, contracts, and dependency direction.
+- `/domain-modeling` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/domain-modeling/SKILL.md)): sharpen domain language, keep `GLOSSARY.md` clean, and record invariants and hard-to-reverse decisions.
+- `/codebase-design` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/codebase-design/SKILL.md)): the deep-module vocabulary for interfaces, seams, contracts, and dependency direction.
 
 ## Phase boundaries
 
@@ -74,7 +74,7 @@ A **phase** is a chunk of work inside a session: the grilling, the implementatio
 
 - **Continue**: stay put. Costs nothing, loses nothing.
 - **`/clear`**: empty the window when nothing here matters to what's next.
-- **Handoff**: [handoff](../../productivity/handoff/SKILL.md) writes a portable markdown file for a new harness, a new directory, a colleague, or a mid-phase side task.
+- **Handoff**: `/handoff` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/productivity/handoff/SKILL.md)) writes a portable markdown file for a new harness, a new directory, a colleague, or a mid-phase side task.
 - **Subagent**: send a tightly-scoped task to its own window and get a report back.
 - **`/compact`**: compress this context and seed a fresh session with it. The default, at the bottom of the tree rather than the first reach.
 
@@ -84,25 +84,25 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five q
 
 Off the main flow entirely.
 
-- [grill-me](../../productivity/grill-me/SKILL.md): the same interview, statelessly, when there is no working directory to leave docs in.
-- [grilling](../../productivity/grilling/SKILL.md): the interview primitive itself, with rounds, a frontier, facts for the agent, and decisions for you.
-- [research](../research/SKILL.md): delegate cited reading legwork to a background agent that leaves a Markdown file in the repo.
-- [to-questionnaire](../../productivity/to-questionnaire/SKILL.md): get the missing answer from someone else with a questionnaire aimed at the gap.
-- [wizard](../wizard/SKILL.md): generate an interactive bash wizard for steps only a human can take, such as credentials, dashboards, or a cutover.
-- [wait-what](../../productivity/wait-what/SKILL.md): re-pitch a message that did not land, in plain English, using `GLOSSARY.md` vocabulary.
-- [teach](../../productivity/teach/SKILL.md): learn a concept over multiple sessions in a stateful workspace.
-- [writing-for-agents](../../productivity/writing-for-agents/SKILL.md): the reference for writing skills, `AGENTS.md`, and docs an agent reaches by pointer.
+- `/grill-me` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/productivity/grill-me/SKILL.md)): the same interview, statelessly, when there is no working directory to leave docs in.
+- `/grilling` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/productivity/grilling/SKILL.md)): the interview primitive itself, with rounds, a frontier, facts for the agent, and decisions for you.
+- `/research` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/research/SKILL.md)): delegate cited reading legwork to a background agent that leaves a Markdown file in the repo.
+- `/to-questionnaire` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/productivity/to-questionnaire/SKILL.md)): get the missing answer from someone else with a questionnaire aimed at the gap.
+- `/wizard` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/wizard/SKILL.md)): generate an interactive bash wizard for steps only a human can take, such as credentials, dashboards, or a cutover.
+- `/wait-what` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/productivity/wait-what/SKILL.md)): re-pitch a message that did not land, in plain English, using `GLOSSARY.md` vocabulary.
+- `/teach` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/productivity/teach/SKILL.md)): learn a concept over multiple sessions in a stateful workspace.
+- `/writing-for-agents` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md)): the reference for writing skills, `AGENTS.md`, and docs an agent reaches by pointer.
 
 ## Off the map: one-off tools
 
 Kept here, but no flow routes to them. Reach for one directly when the job is specifically setup work.
 
-- [setup-pre-commit](../../misc/setup-pre-commit/SKILL.md): fast staged-file format, lint, and typecheck, with full tests, secret scanning, and dependency audit in CI or pre-push.
-- [git-guardrails-claude-code](../../misc/git-guardrails-claude-code/SKILL.md): hooks that block destructive git commands before they run.
-- [scaffold-exercises](../../misc/scaffold-exercises/SKILL.md): scaffold course exercises that pass the repo's linting.
-- [migrate-to-shoehorn](../../misc/migrate-to-shoehorn/SKILL.md): replace `as` assertions in tests with @total-typescript/shoehorn.
+- `/setup-pre-commit` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md)): fast staged-file format, lint, and typecheck, with full tests, secret scanning, and dependency audit in CI or pre-push.
+- `/git-guardrails-claude-code` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md)): hooks that block destructive git commands before they run.
+- `/scaffold-exercises` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/misc/scaffold-exercises/SKILL.md)): scaffold course exercises that pass the repo's linting.
+- `/migrate-to-shoehorn` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md)): replace `as` assertions in tests with @total-typescript/shoehorn.
 
 ## Precondition
 
-- [setup-skills](../setup-skills/SKILL.md): configure the issue tracker, triage labels, and domain docs before your first engineering flow.
-- [setup-harness](../setup-harness/SKILL.md): establish the engineering harness (install and check commands, CI, hooks, secret scanning, dependency audit, branch protection guidance, `AGENTS.md`, and verification docs) once per repo, after `/setup-skills`.
+- `/setup-skills` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/setup-skills/SKILL.md)): configure the issue tracker, triage labels, and domain docs before your first engineering flow.
+- `/setup-harness` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/setup-harness/SKILL.md)): establish the engineering harness (install and check commands, CI, hooks, secret scanning, dependency audit, branch protection guidance, `AGENTS.md`, and verification docs) once per repo, after `/setup-skills`.

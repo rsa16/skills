@@ -108,7 +108,7 @@ the options, and what has been done so far.
 **Category:** bug
 **Severity:** low
 **Priority:** P2
-**Security-sensitive:** no
+**Security-sensitive:** no: docs-only truncation fix; no request path or data touched
 **Summary:** Skill description truncation drops mid-word, producing broken output
 
 **Current behavior:**
@@ -168,7 +168,7 @@ Stop and report if the fix needs a new dependency, a change to
 **Category:** enhancement
 **Severity:** medium
 **Priority:** P2
-**Security-sensitive:** no
+**Security-sensitive:** no: local markdown files and triage notes only; no auth, data, or integration surface
 **Summary:** Add `.out-of-scope/` directory support for tracking rejected feature requests
 
 **Current behavior:**
@@ -236,7 +236,7 @@ For a PR, "Current behavior" describes the state of the diff, and the brief asks
 **Category:** enhancement
 **Severity:** medium
 **Priority:** P1
-**Security-sensitive:** no
+**Security-sensitive:** no: output formatting only; no auth, storage, or third-party surface touched
 **Summary:** Finish the contributor's `--json` output flag for `triage list`
 
 **Current behavior:**

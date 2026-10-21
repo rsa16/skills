@@ -119,14 +119,14 @@ For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch us
 
 ### 5. Smoke test
 
-Run the repo's check command once so the configuration is proven against a real check, not just written down.
+Run an existing check command once so the configuration is observed against a real check, not just written down. This step does not create harness instructions or a new command; establishing the check command is `/setup-harness` work.
 
 - If `setup-harness` has run, take the command from `docs/agents/verification.md`.
-- Otherwise use the check command the repo already documents in its README or `AGENTS.md`, or the one command that runs its existing format, lint, typecheck, and tests.
-- If there is no check command, record that as a gap and point the user at `/setup-harness` rather than inventing one here.
+- Otherwise use the existing check command the repo already documents in its README or `AGENTS.md`, or the one existing command that runs its format, lint, typecheck, and tests.
+- If there is no existing check command, record that as a gap and point the user at `/setup-harness` rather than inventing one here.
 
-The expected result is exit code 0. Record the exact command and the observed result in the setup summary, for example `make check` with `exit 0` and its summary line. A failing check means setup is not done: report the failure and do not present the configuration as complete.
+Record the exact command and the observed result in the setup summary, for example `make check` with `exit 0` and its summary line. If the check is red, report the baseline failure and point at `/setup-harness`; do not claim setup is complete and do not invent a command to make it pass.
 
 ### 6. Done
 
-Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch. Send them to `/setup-harness` next for the install, check, CI, and hooks.
+Tell the user the repo context is written and which engineering skills will now read from these files. If the smoke test was red, say that the configuration is written but the check baseline is failing and that `/setup-harness` owns the fix; otherwise tell the user setup is complete. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch. Send them to `/setup-harness` next for the install, check, CI, and hooks.
