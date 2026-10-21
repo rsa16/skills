@@ -12,9 +12,15 @@ The issue may sit in `ready-for-agent` for days or weeks. The codebase will chan
 
 - **Do** describe interfaces, types, and behavioral contracts
 - **Do** name specific types, function signatures, or config shapes that the agent should look for or modify
-- **Don't** reference file paths: they go stale
-- **Don't** reference line numbers
+- **Don't** put file paths or line numbers in the summary or current behavior:
+  they go stale
+- **Do** name modules, types, and durable behavior instead of files when
+  describing what must change
 - **Don't** assume the current implementation structure will remain the same
+
+The Constraints field is the exception: naming a file or module that the change
+must not touch is durable enough to survive refactors, so keep that boundary
+specific.
 
 ### Behavioral, not procedural
 
@@ -84,7 +90,8 @@ Name the command, not "run the tests". Include the expected result for each.
 - Dependencies: none, or the one approved addition and why
 - Public contracts: API, CLI, event, config, or exported type that must not change
 - Migrations: none, or the forward and back path
-- Do not touch: files, modules, or behaviors outside this change
+- Do not touch: files, modules, or behaviors outside this change (name the
+  file or module boundary that must hold)
 
 **Report back:**
 - Files changed, with a one-line purpose for each
@@ -115,6 +122,7 @@ has been done so far.
 **Severity:** low
 **Priority:** P2
 **Security-sensitive:** no: docs-only truncation fix; no request path or data touched
+**Redactions:** none; synthetic descriptions and fixture text only
 **Summary:** Skill description truncation drops mid-word, producing broken output
 
 **Current behavior:**
@@ -175,6 +183,7 @@ Stop and report if the fix needs a new dependency, a change to
 **Severity:** medium
 **Priority:** P2
 **Security-sensitive:** no: local markdown files and triage notes only; no auth, data, or integration surface
+**Redactions:** none; synthetic concept names and issue links only
 **Summary:** Add `.out-of-scope/` directory support for tracking rejected feature requests
 
 **Current behavior:**
@@ -243,6 +252,7 @@ For a PR, "Current behavior" describes the state of the diff, and the brief asks
 **Severity:** medium
 **Priority:** P1
 **Security-sensitive:** no: output formatting only; no auth, storage, or third-party surface touched
+**Redactions:** none; synthetic command output only
 **Summary:** Finish the contributor's `--json` output flag for `triage list`
 
 **Current behavior:**

@@ -77,6 +77,11 @@ Use this structure. Adapt the depth to the task, but do not drop a section: an e
 ## Redactions
 
 - <kind of value>: removed from <where it appeared>; the real value lives in <secret manager or environment variable, if the next session needs it>
+
+## Cleanup
+
+- Exact path: <the file path written, for example `$TMPDIR/handoff-<task>-<date>.md`>
+- When done: delete it with `rm -f <exact path>`; if it must stay, say where it remains and why
 ````
 
 ## Suggested skills
