@@ -22,6 +22,8 @@ The map is a single issue on this repo's issue tracker, labelled `wayfinder:map`
 
 The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
 
+**Maps and tickets are visible to collaborators.** Treat every map body, ticket body, resolution comment, and linked asset as readable by everyone with tracker access. Do not put secrets, credentials, tokens, connection strings, customer identifiers, or personal data in them. If a decision depends on a secret, cite only where it lives, such as a secret manager entry or an environment variable, and write `[redacted: kind]` where the value would go; never paste the value itself.
+
 **Where the map, its child tickets, blocking, and frontier queries physically live is tracker-specific.** The issue tracker should have been provided to you. If not, tell the user to run `/setup-skills`. Consult the tracker doc's "Wayfinding operations" section for how _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker.
 
 ### The map body
@@ -32,6 +34,16 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 ## Destination
 
 <what reaching the end of this map looks like: the spec, decision, or change this effort is finding its way to. One or two lines; every session orients to it before choosing a ticket.>
+
+## Budget
+
+<the timebox or ticket cap agreed with the human before charting. A real limit, not "as long as it takes": when it is spent, charting stops.>
+
+## Risks
+
+<!-- decisions or assumptions that could invalidate the destination; see "Budget and risks" -->
+
+- <risk>: <what it would invalidate>; <how you would notice>; settled by [<ticket title>](link)
 
 ## Notes
 
@@ -51,6 +63,19 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 
 <!-- see "Out of scope": work ruled beyond the destination; closed, never graduates -->
 ```
+
+### Budget and risks
+
+A map with no limit becomes an end in itself. The **Budget** is agreed with the human while charting: a timebox (charting sessions or calendar time), a cap on tickets, or both. Record the one that actually binds. At the end of each charting session, and before opening a new batch of tickets, check the budget. When it is spent, stop charting even if fog remains, and take the map back to the human: accept it as far as it goes, redraw the destination, or grant a new budget. The budget bounds _charting_, not resolution; working the map continues under the one-ticket-per-session rule.
+
+So charting stops for one of two reasons, whichever comes first:
+
+- **The route is charted.** No new ticket can be written without resolving an existing one: every takeable decision is on the frontier, the rest is fog, and the first tickets are wired.
+- **The budget is spent.** Stop and hand the map over rather than pushing on.
+
+Either way, charting is a session's work and hand-resolves nothing.
+
+The destination rests on decisions not yet made, so the map keeps a **risk register**. Each entry names a decision or assumption that could invalidate the destination, what it would invalidate, how you would notice, and the ticket that would settle it. A risk is not a ticket: a ticket is a question on the route, a risk is an exposure to the route's end. Review the register whenever a ticket resolves: retire what is settled, rewrite what changed, and add what the answer newly exposes. If a risk invalidates the destination rather than a step, stop and redraw the map with the human.
 
 ### Tickets
 
@@ -100,6 +125,19 @@ Out-of-scope work never graduates (the frontier stops at the destination), so it
 
 Ruling something out of scope is a scoping act, not a step on the route. When a ticket that already exists turns out to sit past the destination (mis-scoped in while charting, or exposed by a resolution), **close it** (a closed ticket is unambiguously off the frontier) and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed ticket. It stays out of **Decisions so far**, which records the route actually walked; a scope boundary isn't a step on it.
 
+## Approval before publishing
+
+The map is a commitment other sessions will act on, so a human approves it before it exists. Before creating the map or any ticket, present a compact charting proposal in the conversation and wait for an explicit yes:
+
+- **Destination**: the one or two lines that will open the map.
+- **First tickets**: title, `wayfinder:<type>`, and the question each resolves.
+- **Out of scope**: each ruling with its one-line reason.
+- **Fog sketch**: what is in scope but not sharp enough to ticket yet.
+- **Budget**: the proposed timebox, ticket cap, or both.
+- **Risks**: each decision or assumption that could invalidate the destination.
+
+Approval covers the chart, not every later decision: the human is signing off on the route as drawn. If they change the destination or scope, revise the proposal and present it again. If they do not answer, stop: no map and no tickets are published without a yes.
+
 ## Invocation
 
 Two modes. Either way, **never resolve more than one ticket per session**, with the exception of research tickets.
@@ -109,11 +147,13 @@ Two modes. Either way, **never resolve more than one ticket per session**, with 
 User invokes with a loose idea.
 
 1. **Name the destination.** Call the Skill tool twice, for "grilling" and "domain-modeling", to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
-2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
-3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create the tickets you can specify now** as child issues of the map, then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
-5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent that calls the Skill tool with "research" to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket. Push the branch but open no PR: it is never merged.
-6. Stop: charting is one session's work; it hand-resolves nothing.
+2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions, the first steps takeable now, and what falls outside the destination. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
+3. **Agree the budget.** Propose a timebox, a ticket cap, or both, and let the human set the real limit. A chart without one is not ready to publish.
+4. **Get approval.** Present the [charting proposal](#approval-before-publishing) and wait for a yes. Revise and re-present on any change to the destination, scope, budget, or risks.
+5. **Create the map** (label `wayfinder:map`): Destination, Budget, and Risks filled in, Notes added, Decisions-so-far empty, the fog sketched into **Not yet specified**.
+6. **Create the tickets you can specify now** as child issues of the map, then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
+7. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent that calls the Skill tool with "research" to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket. Push the branch but open no PR: it is never merged.
+8. Stop: charting is one session's work; it hand-resolves nothing, and hitting the budget stops it too.
 
 ### Work through the map
 
@@ -122,7 +162,7 @@ User invokes with a map (URL or number). A ticket is **optional**: without one, 
 1. Load the **map**: the low-res view, not every ticket body.
 2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work.
 3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; call the Skill tool for whichever skills the `## Notes` block names. If in doubt, call the Skill tool twice, for "grilling" and "domain-modeling".
-4. Record the resolution: post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far.
-5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
+4. Record the resolution: post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far. Update the **Risks** register: retire what the answer settles, rewrite what it changes.
+5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets. If it invalidates the **destination**, stop and redraw the map with the human.
 
 The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.

@@ -1,6 +1,6 @@
 ---
 name: setup-skills
-description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."
+description: "Configure this repo's context for the engineering skills: issue tracker, triage label vocabulary, and domain doc layout. Run before setup-harness."
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,9 @@ Scaffold the per-repo configuration that the engineering skills assume:
 
 - **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels**: the strings used for the five canonical triage roles
-- **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them
+- **Domain docs**: where `GLOSSARY.md`, ADRs, and `docs/domain.md` live, and the consumer rules for reading them
+
+This skill covers repo context only. The engineering harness (install and check commands, CI, hooks, secret scanning, dependency audit, branch protection, and the `AGENTS.md` operating manual) belongs to `setup-harness`. Run this skill first, then `/setup-harness`; do not duplicate harness instructions here.
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -23,7 +25,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `git remote -v` and `.git/config`: is this a GitHub repo? Which one?
 - `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Is there already an `## Agent skills` section in either?
 - `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root
-- `docs/adr/` and any `src/*/docs/adr/` directories
+- `docs/domain.md`, `docs/adr/`, and any `src/*/docs/adr/` directories
 - `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
@@ -56,7 +58,7 @@ If it is installed, ask exactly one question:
 
 The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the user says no, usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`), collect the overrides so `triage` applies existing labels instead of creating duplicates.
 
-**Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
+**Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md`, `docs/domain.md`, and `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
 
 Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
 
@@ -78,6 +80,8 @@ Let them edit before writing.
 - If neither exists, ask the user which one to create; don't pick for them.
 
 Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa); always edit the one that's already there.
+
+Write only the `## Agent skills` block here. `/setup-harness` later adds the harness sections around it, so do not add install, check, CI, or hook instructions.
 
 If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
 
@@ -113,6 +117,16 @@ Then write the docs files using the seed templates in this skill folder as a sta
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
 
-### 5. Done
+### 5. Smoke test
 
-Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Run an existing check command once so the configuration is observed against a real check, not just written down. This step does not create harness instructions or a new command; establishing the check command is `/setup-harness` work.
+
+- If `setup-harness` has run, take the command from `docs/agents/verification.md`.
+- Otherwise use the existing check command the repo already documents in its README or `AGENTS.md`, or the one existing command that runs its format, lint, typecheck, and tests.
+- If there is no existing check command, record that as a gap and point the user at `/setup-harness` rather than inventing one here.
+
+Record the exact command and the observed result in the setup summary, for example `make check` with `exit 0` and its summary line. If the check is red, report the baseline failure and point at `/setup-harness`; do not claim setup is complete and do not invent a command to make it pass.
+
+### 6. Done
+
+Tell the user the repo context is written and which engineering skills will now read from these files. If the smoke test was red, say that the configuration is written but the check baseline is failing and that `/setup-harness` owns the fix; otherwise tell the user setup is complete. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch. Send them to `/setup-harness` next for the install, check, CI, and hooks.

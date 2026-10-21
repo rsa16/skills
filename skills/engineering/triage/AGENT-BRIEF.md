@@ -12,9 +12,15 @@ The issue may sit in `ready-for-agent` for days or weeks. The codebase will chan
 
 - **Do** describe interfaces, types, and behavioral contracts
 - **Do** name specific types, function signatures, or config shapes that the agent should look for or modify
-- **Don't** reference file paths: they go stale
-- **Don't** reference line numbers
+- **Don't** put file paths or line numbers in the summary or current behavior:
+  they go stale
+- **Do** name modules, types, and durable behavior instead of files when
+  describing what must change
 - **Don't** assume the current implementation structure will remain the same
+
+The Constraints field is the exception: naming a file or module that the change
+must not touch is durable enough to survive refactors, so keep that boundary
+specific.
 
 ### Behavioral, not procedural
 
@@ -36,12 +42,24 @@ The agent needs to know when it's done. Every agent brief must have concrete, te
 
 State what is out of scope. This prevents the agent from gold-plating or making assumptions about adjacent features.
 
+### Verifiable and bounded
+
+A brief an agent cannot verify is not ready. Every brief names the exact commands that prove the work and the expected result of each, states the constraints the agent must stay inside, says what to report back, and says when to stop rather than expand scope. If those sections cannot be filled, the issue is not `ready-for-agent`; take it back to triage.
+
+### Redact before writing
+
+A brief, note, or issue comment is posted to the issue tracker and may be visible to collaborators. Never paste secrets, credentials, tokens, customer identifiers, or personal data into a brief, note, or issue comment. Cite the location only, such as the file, environment variable, or secret manager entry, and use a placeholder such as `$TOKEN` or `[redacted: kind]`. If the agent needs the real value, it reads it from the named location, never from the brief.
+
 ## Template
 
 ```markdown
 ## Agent Brief
 
 **Category:** bug / enhancement
+**Severity:** critical / high / medium / low
+**Priority:** P0 / P1 / P2 / P3
+**Security-sensitive:** yes / no, with reason
+**Redactions:** none, or the values replaced with a placeholder and where the real value is held
 **Summary:** one-line description of what needs to happen
 
 **Current behavior:**
@@ -62,6 +80,32 @@ Be specific about edge cases and error conditions.
 - [ ] Specific, testable criterion 2
 - [ ] Specific, testable criterion 3
 
+**How to verify:**
+- `exact command` -> expected output or exit code
+- Manual step -> what to observe
+
+Name the command, not "run the tests". Include the expected result for each.
+
+**Constraints:**
+- Dependencies: none, or the one approved addition and why
+- Public contracts: API, CLI, event, config, or exported type that must not change
+- Migrations: none, or the forward and back path
+- Do not touch: files, modules, or behaviors outside this change (name the
+  file or module boundary that must hold)
+
+**Report back:**
+- Files changed, with a one-line purpose for each
+- Every check run, its exact command, and the observed result, including anything not run and why
+- Remaining risks and anything left unverified
+
+**Stop and report:**
+Stop and report instead of proceeding when the work expands past this brief:
+a new behavior, a new dependency, a schema or data migration, a public
+contract change, a security-sensitive change, crossing the named security
+boundary in this brief, an architectural change, or a problem larger than the
+brief. State what was found, why it crosses the line, the options, and what
+has been done so far.
+
 **Out of scope:**
 - Thing that should NOT be changed or addressed in this issue
 - Adjacent feature that might seem related but is separate
@@ -75,6 +119,10 @@ Be specific about edge cases and error conditions.
 ## Agent Brief
 
 **Category:** bug
+**Severity:** low
+**Priority:** P2
+**Security-sensitive:** no: docs-only truncation fix; no request path or data touched
+**Redactions:** none; synthetic descriptions and fixture text only
 **Summary:** Skill description truncation drops mid-word, producing broken output
 
 **Current behavior:**
@@ -99,6 +147,28 @@ and append "..." to indicate truncation.
 - [ ] Truncated descriptions end with "..."
 - [ ] The total length including "..." does not exceed 1024 chars
 
+**How to verify:**
+- `npm test -- skill-description` -> all description cases pass, exit code 0
+- `npm test -- skill-description --truncation` -> the new boundary cases pass
+- Render a fixture description of 1030 chars -> output ends with "..."
+  and is at most 1024 chars
+
+**Constraints:**
+- Dependencies: none; no new packages
+- Public contracts: `SkillMetadata` keeps its current shape
+- Migrations: none
+- Do not touch: the 1024 character limit, multi-line descriptions, or any
+  other frontmatter field
+
+**Report back:**
+- Files changed, with a one-line purpose for each
+- The test commands above with their observed results
+- Any description shape that still truncates awkwardly, and the risk it carries
+
+**Stop and report:**
+Stop and report if the fix needs a new dependency, a change to
+`SkillMetadata`, or a different truncation limit.
+
 **Out of scope:**
 - Changing the 1024 char limit itself
 - Multi-line description support
@@ -110,6 +180,10 @@ and append "..." to indicate truncation.
 ## Agent Brief
 
 **Category:** enhancement
+**Severity:** medium
+**Priority:** P2
+**Security-sensitive:** no: local markdown files and triage notes only; no auth, data, or integration surface
+**Redactions:** none; synthetic concept names and issue links only
 **Summary:** Add `.out-of-scope/` directory support for tracking rejected feature requests
 
 **Current behavior:**
@@ -139,6 +213,28 @@ checked for matches.
 - [ ] During triage, existing `.out-of-scope/` files are checked and surfaced
       when a new issue matches a prior rejection
 
+**How to verify:**
+- `npm test -- out-of-scope` -> all cases pass, exit code 0
+- Close a test enhancement as wontfix -> `.out-of-scope/<concept>.md` exists
+  with the decision, reason, and issue link
+- Re-run triage on a matching issue -> the prior rejection is surfaced
+
+**Constraints:**
+- Dependencies: none; use the existing parser and file helpers
+- Public contracts: the triage role names and label strings do not change
+- Migrations: none; new files are additive
+- Do not touch: `.out-of-scope/` files that already exist for other concepts,
+  or the issue tracker configuration
+
+**Report back:**
+- Files changed, with a one-line purpose for each
+- The test and manual commands above with their observed results
+- Any concept that matched two prior rejections, and how the ambiguity was handled
+
+**Stop and report:**
+Stop and report if the work needs a new dependency, a tracker permission, or
+a change to the role names.
+
 **Out of scope:**
 - Automated matching (human confirms the match)
 - Reopening previously rejected features
@@ -153,6 +249,10 @@ For a PR, "Current behavior" describes the state of the diff, and the brief asks
 ## Agent Brief
 
 **Category:** enhancement
+**Severity:** medium
+**Priority:** P1
+**Security-sensitive:** no: output formatting only; no auth, storage, or third-party surface touched
+**Redactions:** none; synthetic command output only
 **Summary:** Finish the contributor's `--json` output flag for `triage list`
 
 **Current behavior:**
@@ -177,6 +277,29 @@ is untouched when the flag is absent.
 - [ ] A test covers the `--json` success output and one error case
 - [ ] Default (non-JSON) output is byte-for-byte unchanged
 
+**How to verify:**
+- `triage list --json` -> valid JSON on stdout, exit code 0
+- `triage list --json --bad-flag` -> `{ "error": string }` on stdout, same
+  exit code as the non-JSON command
+- `triage list --json | jq .` -> parses without error
+- `npm test -- triage-list` -> all cases pass, exit code 0
+
+**Constraints:**
+- Dependencies: none; use the serializer already in the diff
+- Public contracts: the JSON success shape stays as the PR defined it; other
+  commands keep their current output
+- Migrations: none
+- Do not touch: the non-JSON output path, other commands, or the exit-code map
+
+**Report back:**
+- Files changed, with a one-line purpose for each
+- The commands above with their observed results
+- Anything the contributor left unverified, and the risk it carries
+
+**Stop and report:**
+Stop and report if the work needs a second serializer, a change to the JSON
+success shape, or a change to another command.
+
 **Out of scope:**
 - Adding `--json` to any other command
 - Changing the JSON shape of the success payload the PR already defined
@@ -199,9 +322,12 @@ The function around line 150 has the issue.
 ```
 
 This is bad because:
-- No category
+- No category, severity, or priority
 - Vague description ("the triage thing is broken")
 - References file paths and line numbers that will go stale
 - No acceptance criteria
+- No verification commands or expected results
+- No constraints on dependencies, contracts, migrations, or files to leave alone
+- No report-back shape and no stop condition
 - No scope boundaries
 - No description of current vs desired behavior
