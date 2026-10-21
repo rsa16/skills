@@ -104,3 +104,5 @@ Kept here, but no flow routes to them. Reach for one directly when the job is sp
 ## Precondition
 
 **`/setup-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
+
+**`/setup-harness`**: run before feature work to establish the repo's engineering harness: one install command, one check command, CI, fast hooks, secret scanning, dependency audit, branch protection guidance, `AGENTS.md`, and `docs/agents/verification.md`. Use it once per repo, after `/setup-skills`.

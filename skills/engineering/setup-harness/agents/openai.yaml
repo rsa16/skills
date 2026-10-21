@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Harness"
+  short_description: "Set up reproducible checks and CI"
+policy:
+  allow_implicit_invocation: false
