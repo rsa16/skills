@@ -30,8 +30,9 @@ Start with [`ask-skills`](./skills/engineering/ask-skills/SKILL.md) if you don't
 
 1. Create `skills/<bucket>/<name>/SKILL.md` with `name` and `description` frontmatter.
 2. Decide who can reach it. User-invoked means only the human can type it: add `disable-model-invocation: true` and `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Model-invoked is the default, and its `description` carries the trigger phrasing. See [`.agents/invocation.md`](./.agents/invocation.md).
-3. Add it to the bucket's `README.md`, and to `ask-skills` if it is user-reachable.
-4. Run `./scripts/link-skills.sh`.
+3. Add it to the bucket's `README.md` and to `ask-skills`.
+4. Run `./scripts/check-skills.sh` to validate the library's shape.
+5. Run `./scripts/link-skills.sh`.
 
 ## Keeping up with upstream
 

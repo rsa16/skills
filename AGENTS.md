@@ -23,6 +23,10 @@ Every skill is a directory containing `SKILL.md`, and usually `agents/openai.yam
 - No em-dashes in prose. Upstream files already follow this, so it keeps upstream diffs honest about what actually changed.
 - `docs/agents/` holds repo-level agent configuration written by `setup-skills`. There is no per-skill `docs/` tree: upstream keeps one hand-written page per skill, this repo does not, so don't invent skill pages or add doc-sync steps.
 
+## Checks
+
+Run `./scripts/check-skills.sh` after adding, renaming, or removing a skill. It validates frontmatter, name-to-directory matching, invocation parity, `agents/openai.yaml` presence, bucket README coverage, `ask-skills` coverage, and duplicate names. CI runs the same check on every push and pull request.
+
 ## Agent skills
 
 ### Issue tracker
