@@ -40,6 +40,10 @@ State what is out of scope. This prevents the agent from gold-plating or making 
 
 A brief an agent cannot verify is not ready. Every brief names the exact commands that prove the work and the expected result of each, states the constraints the agent must stay inside, says what to report back, and says when to stop rather than expand scope. If those sections cannot be filled, the issue is not `ready-for-agent`; take it back to triage.
 
+### Redact before writing
+
+A brief, note, or issue comment is posted to the issue tracker and may be visible to collaborators. Never paste secrets, credentials, tokens, customer identifiers, or personal data into a brief, note, or issue comment. Cite the location only, such as the file, environment variable, or secret manager entry, and use a placeholder such as `$TOKEN` or `[redacted: kind]`. If the agent needs the real value, it reads it from the named location, never from the brief.
+
 ## Template
 
 ```markdown
@@ -49,6 +53,7 @@ A brief an agent cannot verify is not ready. Every brief names the exact command
 **Severity:** critical / high / medium / low
 **Priority:** P0 / P1 / P2 / P3
 **Security-sensitive:** yes / no, with reason
+**Redactions:** none, or the values replaced with a placeholder and where the real value is held
 **Summary:** one-line description of what needs to happen
 
 **Current behavior:**
@@ -89,9 +94,10 @@ Name the command, not "run the tests". Include the expected result for each.
 **Stop and report:**
 Stop and report instead of proceeding when the work expands past this brief:
 a new behavior, a new dependency, a schema or data migration, a public
-contract change, a security-sensitive change, an architectural change, or a
-problem larger than the brief. State what was found, why it crosses the line,
-the options, and what has been done so far.
+contract change, a security-sensitive change, crossing the named security
+boundary in this brief, an architectural change, or a problem larger than the
+brief. State what was found, why it crosses the line, the options, and what
+has been done so far.
 
 **Out of scope:**
 - Thing that should NOT be changed or addressed in this issue
