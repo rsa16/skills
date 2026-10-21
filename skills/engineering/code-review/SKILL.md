@@ -8,7 +8,7 @@ Two-axis review of a change, either a committed range or the working tree:
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
+Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. When the harness cannot spawn sub-agents, run the two axes sequentially in separate passes and record in the final report that the axes were not isolated in parallel. The two-axis structure and the finding contract do not change.
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-skills`.
 
@@ -99,7 +99,7 @@ Both briefs carry this contract in full, plus the evidence rules above.
 
 ### 6. Spawn both sub-agents in parallel
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+Use parallel sub-agents when the harness supports them: issue both calls together, in the foreground, and aggregate the reports they return. When the harness cannot spawn sub-agents, run the two axes sequentially in separate passes instead.
 
 **Standards sub-agent prompt** should include:
 

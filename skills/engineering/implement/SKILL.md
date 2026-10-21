@@ -65,6 +65,8 @@ Fix findings in a separate pass, then re-run the affected checks.
 
 Call the Skill tool with "verify-change", then the Skill tool with "code-review".
 
+When review runs before the commit, use `code-review`'s working-tree mode: review `git diff HEAD` plus untracked files. Alternatively, commit first and review the committed range. Keep the order verify, review, fix, report, commit.
+
 Fix findings in a separate pass, one correction at a time, and re-run the checks they affect. If a correction reopens the design or expands scope, return to step 3 or stop and report.
 
 ## 8. Report
