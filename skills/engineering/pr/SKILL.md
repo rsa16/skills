@@ -49,6 +49,7 @@ Use this template for writing the PR body:
 
 - **Authentication and authorization:** <change, or not applicable: reason>
 - **Data exposure:** <change, or not applicable: reason>
+- **Input handling and request paths:** <change, or not applicable: reason>
 - **Secrets:** <change, or not applicable: reason>
 - **Dependencies:** <change, or not applicable: reason>
 
@@ -232,10 +233,11 @@ If none of these can undo the change, say so and name the forward fix. That is a
 
 ### Security
 
-State the security surface in four lines, even when the answer is boring:
+State the security surface in five lines, even when the answer is boring:
 
 - **Authentication and authorization:** new or changed access checks, roles, tokens, or session behaviour.
 - **Data exposure:** PII, secrets, or internal detail that could now reach logs, errors, responses, exports, or a third party.
+- **Input handling and request paths:** untrusted input validated at the boundary, and request forgery, SSRF, path traversal, and open redirect considered wherever a request, URL, or file path is built from input.
 - **Secrets:** credentials added, removed, rotated, or moved, and whether anything sensitive appears in the diff or the fixtures.
 - **Dependencies:** new, upgraded, or removed packages, lockfile changes, and the audit result.
 
