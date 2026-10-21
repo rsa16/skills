@@ -20,6 +20,7 @@ Anything not listed as forked is vendored.
 | `skills/engineering/ask-skills/` | Upstream `ask-matt`. Renamed, de-branded, and extended with the beta and one-off skills that upstream's router does not cover. |
 | `skills/engineering/setup-skills/` | Upstream `setup-matt-pocock-skills`. Renamed and de-branded. |
 | `skills/engineering/code-review/` | Skill-id rename only. |
+| `skills/engineering/implement/` | Rewritten as the orchestrator: investigation, planning, TDD, verification, review, reporting, and stop conditions. |
 | `skills/engineering/implement-spec/` | Skill-id rename only. |
 | `skills/engineering/to-spec/` | Skill-id rename only. |
 | `skills/engineering/to-tickets/` | Skill-id rename only. |
