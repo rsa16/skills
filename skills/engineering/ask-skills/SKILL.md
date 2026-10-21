@@ -98,7 +98,7 @@ Off the main flow entirely.
 
 Kept here, but no flow routes to them. Reach for one directly when the job is specifically setup work.
 
-- **`/setup-pre-commit`**: Husky, lint-staged, Prettier, type checking and tests on commit.
+- **`/setup-pre-commit`**: fast staged-file format, lint, and typecheck; detects the existing formatter, with full tests, secret scanning, and dependency audit in CI or pre-push.
 - **`/git-guardrails-claude-code`**: hooks that block destructive git commands before they run.
 - **`/scaffold-exercises`**: course-material scaffolding that passes the repo's linting.
 - **`/migrate-to-shoehorn`**: replace `as` assertions in tests with @total-typescript/shoehorn.
