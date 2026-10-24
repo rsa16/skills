@@ -145,8 +145,9 @@ Security and runtime verification are not a third axis. They are separate passes
 
 - If the change touches authentication, authorization, input handling, secrets, data exposure, dependencies, or destructive operations, call the Skill tool with "security-review" and include its findings as a separate `## Security` section. Map its severity scale onto this review's own: Critical or High becomes a blocker, Medium a major, Low a minor. Security findings feed the merge recommendation, so a High cannot sit beside a `merge` verdict.
 - If the change needs runtime, integration, or end-to-end proof, or the checks actually executed are only static, call the Skill tool with "verify-change" and include its verification matrix in the report.
+- If the Spec axis reports scope creep, or the diff looks over-built, tell the human they can run `/minimal-change` for an element-by-element audit. It is user-invoked, so do not call it with the Skill tool and do not treat its absence as a finding.
 
-Both skills are model-invoked, so call them directly. Their output feeds the merge recommendation and remaining uncertainty, but the two-axis structure stays intact.
+Both `security-review` and `verify-change` are model-invoked, so call them directly. Their output feeds the merge recommendation and remaining uncertainty, but the two-axis structure stays intact.
 
 ## Why two axes
 

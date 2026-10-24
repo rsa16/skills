@@ -61,7 +61,7 @@ Name tests in the touch set too. A plan that names production files but not thei
 
 ### 7. Propose the smallest viable approach
 
-Choose one recommended approach and state why it is the smallest change that satisfies the acceptance criteria. Prefer extending an existing seam over adding a new abstraction. Mention one or two rejected alternatives only when the choice is consequential, and say what ruled them out. Do not add speculative generality, new dependencies, migrations, or public contract changes without flagging them as consequential.
+Choose one recommended approach and state why it is the smallest change that satisfies the acceptance criteria. Prefer extending an existing seam over adding a new abstraction. Mention one or two rejected alternatives only when the choice is consequential, and say what ruled them out. Do not add speculative generality, new dependencies, migrations, or public contract changes without flagging them as consequential. If the approach still looks larger than the problem, tell the human they can run `/minimal-change` in plan mode to audit it element by element. It is user-invoked, so do not call it with the Skill tool.
 
 ### 8. Name the seams and verification commands
 
