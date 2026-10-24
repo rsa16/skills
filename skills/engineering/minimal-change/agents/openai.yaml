@@ -1,0 +1,5 @@
+interface:
+  display_name: "Minimal Change"
+  short_description: "Audit a change for bloat and prove each element is needed"
+policy:
+  allow_implicit_invocation: false
