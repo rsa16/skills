@@ -9,6 +9,12 @@ A dedicated security pass over a change. It reviews trust boundaries, identity, 
 
 General correctness, naming, structure, readability, and style are out of scope. Call the Skill tool with "code-review" for those. This pass runs beside that review for security-sensitive changes, it does not replace it.
 
+## Track the work
+
+Open a todo list before mapping the attack surface, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per process step, plus one per checklist area you judge in scope. Keep exactly one item `in_progress`, and mark an area `completed` only after you have read its code and can state either a finding or why it does not apply. Add areas surfaced by the diff and mark ones you rule out `cancelled` with the reason.
+
+The list is a session aid: the report with proven findings and severities is the deliverable, and a `completed` item is not a checked boundary.
+
 ## Inputs
 
 Pin the change before reading code: a commit, branch, tag, merge-base, or the working tree. Prefer the same fixed point the user or the surrounding review uses. Record the command you reviewed, for example `git diff origin/main...HEAD`, and the changed files.

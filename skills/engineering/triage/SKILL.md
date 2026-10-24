@@ -18,6 +18,12 @@ Every comment or issue posted to the issue tracker during triage **must** start 
 
 **Redact before posting.** Never paste secrets, credentials, tokens, customer identifiers, or personal data into a brief, note, or issue comment. Cite the location only, such as the file, environment variable, or secret manager entry, and use a placeholder such as `$TOKEN` or `[redacted: kind]`. See [AGENT-BRIEF.md](AGENT-BRIEF.md).
 
+## Track the work
+
+Open a todo list before triaging, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per issue in the batch, plus one per step of the triage process for the issue you are on. Keep exactly one item `in_progress`, and mark an issue `completed` only when its outcome is applied on the tracker, not when you start reading it. Add issues discovered along the way and mark abandoned ones `cancelled`.
+
+The list is a session aid: the tracker state and the posted brief are the deliverables, and a `completed` item is not a label that changed.
+
 ## Reference docs
 
 - [AGENT-BRIEF.md](AGENT-BRIEF.md): how to write durable agent briefs

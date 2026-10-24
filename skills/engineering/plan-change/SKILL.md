@@ -15,6 +15,12 @@ It does not re-open product decisions. If the acceptance criteria, scope, or int
 
 If a plan cannot be produced without a spike, say so and propose the spike as a separate step. Do not run it as part of planning.
 
+## Track the work
+
+Open a todo list before step 1 with one item per process step below, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`). Keep exactly one item `in_progress`, and mark a step `completed` only when its output exists (the quoted criteria, the touch set, the verification table), not when you start it. Add steps discovered while reading and mark abandoned ones `cancelled`.
+
+The list is session state, not a file, so it does not break the read-only rule. It also is not the plan: the plan is the deliverable, and a `completed` item never stands in for a touch set or a command you actually identified.
+
 ## Process
 
 ### 1. Restate the acceptance criteria

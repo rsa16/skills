@@ -8,6 +8,12 @@ A loose idea has arrived, too big for one agent session, and wrapped in fog: the
 
 The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
 
+## Track the work
+
+Open a todo list before charting, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per charting step, then one item per decision ticket on the frontier. Keep exactly one item `in_progress`, and mark a ticket `completed` only when its decision is recorded on the map, not when you start it. Add tickets as the fog lifts and mark abandoned ones `cancelled`.
+
+The list is a session aid: the map on the tracker is the deliverable, and a `completed` item is not a resolved decision.
+
 ## Plan, don't do
 
 Wayfinder is **planning** by default: each ticket resolves a decision, and the map is done when the way is clear, with nothing left to decide before someone goes and does the thing. The pull to just do the work is usually the signal you've reached the edge of the map and it's time to hand off. An effort can override this in its **Notes**, carrying execution into the map itself, but absent that, produce decisions, not deliverables.

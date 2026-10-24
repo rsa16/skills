@@ -11,6 +11,12 @@ Write a handoff document that lets a fresh agent continue the work without the o
 
 A handoff is not a transcript and not a summary of the conversation. It is a working brief: what is true now, what was decided, what already failed, and what to do next. Use it when work moves to a new session, a new directory, a new harness, or a colleague, or when a side task forks away from the main thread.
 
+## Track the work
+
+Open a todo list before drafting, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per template section and one per redaction pass. Keep exactly one item `in_progress`, and mark a section `completed` only when its content is written and sourced, not when you start recalling it. Mark a section that does not bear on the focus `completed` only when it says "none" or "not applicable" with a reason.
+
+The list is a session aid: the saved handoff file is the deliverable, and no section survives in the next session unless it is written down.
+
 ## Rules
 
 1. **Save to the OS temporary directory, not the workspace.** Use `$TMPDIR` when set, otherwise `/tmp`, and `%TEMP%` on Windows. Never write the handoff into the repository, because it is session state, not project content, and it may carry sensitive context. Give the file a descriptive name, for example `handoff-<task>-<date>.md`. **Write it privately:** run `umask 077` before writing, use `install -m 600`, or create a private directory with `mktemp -d` and write inside it, so other local users cannot read the file. Tell the user the exact path you wrote. When the handoff is no longer needed, delete it; if it must stay, say that it remains and where.

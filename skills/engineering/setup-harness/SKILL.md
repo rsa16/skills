@@ -12,6 +12,12 @@ This skill changes the repo it is run in. It does not build product features, re
 
 Run it once per repo, after `/setup-skills` has configured the issue tracker and docs, and before the first `/implement`.
 
+## Track the work
+
+Open a todo list before exploring, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per process step, and one per harness surface in the contract table. Keep exactly one item `in_progress`, and mark a surface `completed` only when its command exists and has been run, not when it is proposed. Add surfaces the repo turns out to need and mark ones that do not apply `cancelled` with the reason.
+
+The list is a session aid: the working commands and the written docs are the deliverable, and a `completed` item is not a check that passed.
+
 ## The contract
 
 The finished harness provides these surfaces:

@@ -12,6 +12,12 @@ Both axes run as **parallel sub-agents** so they don't pollute each other's cont
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-skills`.
 
+## Track the work
+
+Open a todo list before step 1, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item for pinning the comparison, one for the evidence base, one for each sub-agent axis, one for aggregation, and one for any delegated security or verification pass. Keep exactly one item `in_progress`, and mark an item `completed` only when its output exists (the resolved ref, the inspected files, the returned axis report), not when it is dispatched.
+
+The list is a session aid, not the review. The report with its severity, merge recommendation, and executed checks is the deliverable; a `completed` item is not a finding and not a check that ran.
+
 ## Modes
 
 Pick the mode before anything else. The user may name one explicitly; otherwise infer it.
