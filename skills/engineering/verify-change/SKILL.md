@@ -79,12 +79,13 @@ When it may be skipped: when the environment is genuinely unavailable, such as c
 
 ### 5. Diff audit
 
-What it proves: the change is what you think it is. Read the complete diff against the merge base, not just the files you remember editing:
+What it proves: the change is what you think it is. Read the complete change, not just the files you remember editing. Pick the command that matches where the change lives:
 
-```
-git diff --stat <base>...HEAD
-git diff <base>...HEAD
-```
+- **Committed range:** `git diff --stat <base>...HEAD` and `git diff <base>...HEAD`.
+- **Working tree:** `git diff --stat HEAD` and `git diff HEAD` for the combined staged and unstaged change, plus untracked files listed by `git status --short`. Untracked files appear in neither diff, so read them directly.
+- **Staged only:** `git diff --cached --stat` and `git diff --cached` when the change is staged and nothing is unstaged.
+
+When both staged and unstaged changes exist, review `git diff HEAD` as the combined change a commit would contain, and use the split diffs to say what is staged.
 
 Check for:
 
@@ -159,6 +160,6 @@ The change is verified only when:
 - no check is red;
 - the diff audit is complete and matches the touch set and acceptance criteria;
 - the adversarial pass names the regression and the test, and any proposed test is either approved and run or listed under unverified;
-- the matrix, unverified items, and remaining risk are in the report, PR body, or ticket comment.
+- the matrix, unverified items, and remaining risk are in the report, review packet, PR body, or ticket comment.
 
 Otherwise the status is blocked. Say so plainly, name the red or missing check, and hand the decision back to the human.
