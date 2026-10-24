@@ -16,6 +16,12 @@ This skill covers repo context only. The engineering harness (install and check 
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
+## Track the work
+
+Open a todo list before exploring, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per process step, and one per surface you are configuring (issue tracker, triage labels, domain docs). Keep exactly one item `in_progress`, and mark a surface `completed` only when its config is written and confirmed, not when the question is asked.
+
+The list is a session aid: the files under `docs/agents/` are the deliverable, and a `completed` item is not a configured tracker.
+
 ## Process
 
 ### 1. Explore

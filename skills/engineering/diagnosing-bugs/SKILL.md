@@ -9,6 +9,12 @@ A discipline for hard bugs. Skip phases only when explicitly justified.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
+## Track the work
+
+Open a todo list before Phase 1, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per phase, and one per hypothesis you are actively testing. Keep exactly one item `in_progress`, and mark a phase `completed` only when its completion criterion is met (a tight red loop, a minimised repro, a confirmed cause), not when you start it. When you skip a phase, say why in the item rather than deleting it.
+
+The list is a session aid: the feedback loop and the regression test are the evidence, and a `completed` item is not a reproduced bug.
+
 ## Redact
 
 This skill has you show commands, outputs and captured artifacts. **Redact every secret first**: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. Captured artifacts carry auth headers: quote only the lines that carry the signal.

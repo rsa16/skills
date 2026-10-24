@@ -29,6 +29,11 @@ Anything not listed as forked is vendored.
 | `skills/engineering/tdd/` | Resolves the refactor contradiction and adds test-integrity rules. |
 | `skills/engineering/codebase-design/` | Explicit contracts, one-way dependency direction, and a god-module guard on top of the deep-module vocabulary. |
 | `skills/engineering/domain-modeling/` | `docs/domain.md` for invariants and business rules, kept separate from the vocabulary-only `GLOSSARY.md`. |
+| `skills/engineering/plan-change/` | Todo-list discipline over the planning steps, and a note that session todos do not break the read-only rule. |
+| `skills/engineering/verify-change/` | Todo-list discipline mapped to the verification ladder and its matrix. |
+| `skills/engineering/diagnosing-bugs/` | Todo-list discipline across the diagnosis phases and the hypotheses under test. |
+| `skills/engineering/security-review/` | Todo-list discipline across the process steps and checklist areas. |
+| `skills/engineering/setup-harness/` | Todo-list discipline across the process steps and harness surfaces. |
 | `skills/engineering/pr/` | Checks with observed results, how to review, rollback, security, and scope sections. |
 | `skills/engineering/research/` | Source hierarchy, citation rule, confidence, conflict handling, negative findings, redaction, stop condition, and output template. |
 | `skills/engineering/retro/` | Session metrics, proof that a proposed guardrail fails on the old mistake, action items with an owner and date, and follow-up. |

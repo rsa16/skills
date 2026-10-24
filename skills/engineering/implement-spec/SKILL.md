@@ -12,6 +12,12 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
+## Track the work
+
+Keep a todo list for this session, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per step below, plus one item per ticket currently in flight, kept in sync with the frontier. Keep exactly one item `in_progress` per agent, and mark an item `completed` only when its evidence exists, not when it is dispatched. Add tickets as the frontier grows and mark abandoned work `cancelled`.
+
+The list is per-session and dies with the context window. The durable progress record is still the source of truth for resuming, so update it before every dispatch and after every merge.
+
 ## Safe concurrency
 
 Work the frontier with **safe concurrency**. Parallelism is safe only when the tickets in flight have **disjoint touch sets**: no shared module, file, or public contract. Shared modules, shared files, and public contracts are serialised, even when the tickets look behaviourally independent. If two touch sets overlap and you cannot tell how much, treat them as shared and serialise.

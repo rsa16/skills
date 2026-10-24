@@ -10,6 +10,12 @@ Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet ver
 
 The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-skills`.
 
+## Track the work
+
+Open a todo list before step 1 with one item per step below, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`). Keep exactly one item `in_progress`, and mark a step `completed` only when its output exists (the drafted slices, the checked edges, the published tickets), not when you start it. Add steps discovered while exploring and mark abandoned ones `cancelled`.
+
+The list is a session aid: the published tickets are the deliverable, and a `completed` item is not a ticket that exists on the tracker.
+
 ## Process
 
 ### 1. Gather context

@@ -8,6 +8,12 @@ disable-model-invocation: true
 
 You are the orchestrator for one bounded change. Work these phases in order. Do not skip a phase because the change looks small.
 
+## Track the work
+
+Open a todo list before step 1 with one item per phase below, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`). Keep exactly one item `in_progress`, and mark a phase `completed` only when its output exists (the restated criteria, the plan, the observed green suite, the report), not when you start it. Add items for work discovered mid-flight and mark abandoned items `cancelled` rather than deleting them.
+
+The list is a session aid, not evidence: it does not replace the report or the verification matrix, and a `completed` item never stands in for a command you actually ran.
+
 ## 1. Fetch and restate the ticket
 
 Fetch the ticket from the tracker configured in `AGENTS.md` or `docs/agents/issue-tracker.md`. Quote its acceptance criteria verbatim and number them.

@@ -16,6 +16,12 @@ Reach for it in four moments:
 
 Verification is independent. Do not accept the implementer's summary, including your own earlier summary, as evidence. Inspect the diff and run the commands yourself.
 
+## Track the work
+
+Open a todo list before the first command, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per rung of the ladder below, plus one for the adversarial pass. Keep exactly one item `in_progress`, and mark a rung `completed` only after its row exists in the matrix with a command and an observed result. A rung you skip is marked `cancelled` with the reason, and its matrix row still says "not run".
+
+The list is a session aid, never evidence. The verification matrix is the deliverable, and a `completed` item is not a passing check.
+
 ## The rules
 
 1. **Record the exact command and the observed result.** Write the command as it was run, including the directory if it matters. Never write "ran the tests" in place of `pnpm test src/orders`. The result is what the command actually printed or returned, not what it was expected to print.
