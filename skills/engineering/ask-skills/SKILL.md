@@ -64,14 +64,14 @@ Generated from each skill's frontmatter. **Invocation** is `user-invoked` or `mo
 | Skill | Invocation | Description |
 | --- | --- | --- |
 | `ask-skills` | user-invoked | Ask which skill or flow fits your situation. |
-| `codebase-design` | model-invoked | Shared vocabulary for designing deep modules. |
 | `code-review` | model-invoked | Two-axis review: Standards (repo coding standards) and Spec (the originating issue, spec, or ticket criteria), run as parallel sub-agents with severity, evidence, and a merge recommendation. |
+| `codebase-design` | model-invoked | Shared vocabulary for designing deep modules. |
 | `diagnosing-bugs` | model-invoked | Diagnosis loop for hard bugs and performance regressions. |
 | `domain-modeling` | model-invoked | Build and sharpen a project's domain model. |
 | `git-guardrails-claude-code` | model-invoked | Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. |
-| `grilling` | model-invoked | Grill the user relentlessly about a plan, decision, or idea. |
 | `grill-me` | user-invoked | A relentless interview to sharpen a plan or design. |
 | `grill-with-docs` | user-invoked | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
+| `grilling` | model-invoked | Grill the user relentlessly about a plan, decision, or idea. |
 | `handoff` | user-invoked | Write a durable handoff document another agent can continue from. |
 | `implement` | user-invoked | Implement a bounded change from a spec or tickets, then stage it and return a review packet with a commit message. |
 | `implement-spec` | user-invoked | Implement the result of /to-spec and /to-tickets in code. |

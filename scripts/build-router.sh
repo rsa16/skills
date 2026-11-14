@@ -80,7 +80,7 @@ generate_block() {
       printf '%s\t| `%s` | %s | %s |\n' \
         "$name" "$(table_cell "$name")" "$invocation" "$(table_cell "$sentence")"
     done
-  } | sort -t "$tab" -k1,1 | cut -f2-
+  } | LC_ALL=C sort -t "$tab" -k1,1 | cut -f2-
   printf '\n'
 }
 
