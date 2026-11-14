@@ -14,9 +14,7 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 ## Track the work
 
-Keep a todo list for this session, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per step below, plus one item per ticket currently in flight, kept in sync with the frontier. Keep exactly one item `in_progress` per agent, and mark an item `completed` only when its evidence exists, not when it is dispatched. Add tickets as the frontier grows and mark abandoned work `cancelled`.
-
-The list is per-session and dies with the context window. The durable progress record is still the source of truth for resuming, so update it before every dispatch and after every merge.
+Track the phases with your harness's todo tool; a todo is not evidence.
 
 ## Safe concurrency
 
@@ -63,11 +61,9 @@ Conflicts are resolved by keeping both sides: the integration branch's merged wo
 
 3. Create the integration branch and record it in the progress record. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
 
-4. Use **implementer subagents** to implement the dispatchable frontier, each in its own worktree on its own branch. Each implementer subagent:
+4. Use **implementer subagents** to implement the dispatchable frontier, each in its own worktree on its own branch. Implementers follow `implement`'s investigate, plan, tdd, verify, and review phases (see `skills/engineering/implement/SKILL.md`); the human runs `implement` for a solo ticket. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - reads its ticket's acceptance criteria and implements them as written. Implementers cannot edit the spec, tickets, or acceptance criteria. If a criterion is wrong, ambiguous, or impossible, stop and report it; never change it to match the code;
-   - calls the Skill tool with `tdd` to build the ticket;
-   - runs the ticket's verification commands and records the exact command and observed result;
    - merges the integration branch tip into its own branch before reporting done;
    - reports its verification evidence and open risks for the progress record.
 
