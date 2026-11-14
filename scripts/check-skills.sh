@@ -157,6 +157,11 @@ if [ "$count" -eq 0 ]; then
   fail "no skills found under $REPO/skills/*/*/SKILL.md"
 fi
 
+printf '\n'
+if ! "$REPO/scripts/check-skill-budgets.sh"; then
+  errors=$((errors + 1))
+fi
+
 if [ "$errors" -ne 0 ]; then
   printf '\ncheck-skills: %d problem(s) found\n' "$errors" >&2
   exit 1
