@@ -20,7 +20,9 @@ Most work runs along the **main flow**; on-ramps merge onto it.
 
 3. **Shape the build.** Multi-session: `/to-spec` then `/to-tickets`; `/plan-change` plans a settled ticket. Then `/implement` (one ticket, fresh context) or `/implement-spec` (whole spec, one branch).
 
-4. **Prove and review.** `/tdd` one red-green slice at a time. `/verify-change` records exact commands and results. `/code-review` reviews Standards and Spec with severity, evidence, and a merge recommendation. `/minimal-change` audits a diff bigger than the problem. `/pr` shapes the PR body: checks, review order, rollback, security, scope. `/security-review` is the security pass beside code review; `/triage` lists the minimum security-sensitive routing surface, and `security-review` goes broader.
+4. **Prove and review.** `/tdd` one red-green slice at a time. `/verify-change` records exact commands and results. `/code-review` reviews Standards and Spec with severity, evidence, and a merge recommendation. `/minimal-change` audits a diff bigger than the problem. `/pr` shapes the PR body: checks, review order, rollback, security, scope.
+
+   - `/security-review` is the security pass beside code review; `/triage` lists the minimum security-sensitive routing surface, and `security-review` goes broader.
 
 5. **Close the loop.** `/retro` proposes measurable changes to the agent's environment.
 
