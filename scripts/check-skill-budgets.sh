@@ -12,6 +12,7 @@ set -eu
 #   - the nine target skills total at most 10,553 body words once every
 #     exemption is gone (the ratchet closes when the last exemption is deleted)
 #   - no paragraph of 60 words or more appears verbatim in two SKILL.md files
+#   - the retired tracking phrase "Open a todo list before" appears nowhere
 #   - every relative link in a SKILL.md or references/*.md resolves to an
 #     existing file; absolute URLs, anchors, mailto, and template placeholders
 #     are ignored
@@ -20,6 +21,7 @@ set -eu
 # can land before the content tickets shrink the body. Nothing else is skipped.
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
+. "$REPO/scripts/lib/frontmatter.sh"
 BODY_CEILING=1200
 TOTAL_CEILING=10553
 DESCRIPTION_CEILING=40
@@ -52,41 +54,8 @@ read_body() {
 # Print the frontmatter `description` value. A block scalar yields its
 # non-empty indented continuation lines, matching check-skills.sh.
 read_description() {
-  awk '
-    NR == 1 {
-      if ($0 != "---") exit
-      next
-    }
-    $0 == "---" { exit }
-    index($0, "description:") == 1 {
-      value = substr($0, 13)
-      sub(/^[[:space:]]+/, "", value)
-      sub(/[[:space:]]+$/, "", value)
-      if (value ~ /^[|>][-+]?$/) {
-        block = 1
-        next
-      }
-      print value
-      exit
-    }
-    block {
-      if ($0 ~ /^[[:space:]]*$/) next
-      if ($0 ~ /^[[:space:]]+[^[:space:]]/) {
-        print $0
-        next
-      }
-      exit
-    }
-  ' "$1"
-}
-
-unquote() {
-  value="$1"
-  case "$value" in
-    \"*\") value="${value#\"}"; value="${value%\"}" ;;
-    \'*\') value="${value#\'}"; value="${value%\'}" ;;
-  esac
-  printf '%s\n' "$value"
+  _fm_frontmatter="$(read_frontmatter "$1")" || return 0
+  frontmatter_value "$_fm_frontmatter" description
 }
 
 is_target() {
@@ -202,6 +171,20 @@ sort -t "$tab" -k1,1 -k2,2 "$TMP/paragraphs" | awk -F'\t' '
 while IFS="$tab" read -r files_seen file_list snippet; do
   fail "duplicate paragraph (${files_seen} files: $file_list): $snippet"
 done < "$TMP/duplicates"
+
+# --- Retired tracking phrase -----------------------------------------------
+
+# The long "Track the work" block was replaced by one sentence. The retired
+# opening phrase must not come back in any skill body.
+retired_count=0
+for skill_md in "$REPO"/skills/*/*/SKILL.md; do
+  [ -f "$skill_md" ] || continue
+  if grep -qF 'Open a todo list before' "$skill_md"; then
+    fail "${skill_md#"$REPO"/}: contains the retired tracking phrase 'Open a todo list before'"
+    retired_count=$((retired_count + 1))
+  fi
+done
+printf 'retired tracking phrase: %d occurrence(s)\n' "$retired_count"
 
 # --- Relative links resolve ------------------------------------------------
 

@@ -19,14 +19,14 @@ Every skill is a directory containing `SKILL.md`, and usually `agents/openai.yam
 - `description` differs by class. User-invoked: a one-line summary for a human reading a slash-command list, no trigger lists. Model-invoked: rich trigger phrasing ("Use when the user wants..., mentions..., asks...") so auto-invocation fires.
 - Every skill appears in its bucket `README.md` and in [`ask-skills`](./skills/engineering/ask-skills/SKILL.md). When you add, rename, or remove one, update both: a router that never mentions a skill, or still routes to a dead one, is worse than no router.
 - Cross-skill dependencies are an instruction to call the Skill tool by name (`Call the Skill tool with "grilling"`), not a path-style link. A user-invoked skill cannot be called that way, so point the human at it instead.
-- Multi-phase skills open a `## Track the work` section near the top: one todo item per phase, step, or ticket, exactly one `in_progress`, `completed` only when the output exists, and never a substitute for the skill's report, matrix, or progress record. Name the harness tools (OpenCode `todowrite`, Claude Code `TodoWrite`, Codex `update_plan`) so the skill works in every harness.
+- Multi-phase skills carry the one sentence `Track the phases with your harness's todo tool; a todo is not evidence.` near the top. To authors that means the harness tool names (OpenCode `todowrite`, Claude Code `TodoWrite`, Codex `update_plan`), with exactly one item in progress and an item completed only when its output exists. A todo is never a substitute for the skill's report, matrix, or progress record.
 - Run `./scripts/link-skills.sh` after adding, renaming, or removing a skill.
 - No em-dashes in prose. Upstream files already follow this, so it keeps upstream diffs honest about what actually changed.
 - `docs/agents/` holds repo-level agent configuration written by `setup-skills`. There is no per-skill `docs/` tree: upstream keeps one hand-written page per skill, this repo does not, so don't invent skill pages or add doc-sync steps.
 
 ## Checks
 
-Run `./scripts/check-skills.sh` after adding, renaming, or removing a skill. It validates frontmatter, name-to-directory matching, invocation parity, `agents/openai.yaml` presence, bucket README coverage, `ask-skills` coverage, and duplicate names. CI runs the same check on every push and pull request.
+Run `./scripts/check-skills.sh` after adding, renaming, or removing a skill. It validates frontmatter, name-to-directory matching, invocation parity, `agents/openai.yaml` presence, bucket README coverage, `ask-skills` coverage, and duplicate names. It also enforces the skill budgets: 1,200 body words per target skill, 40 description words, a 10,553 aggregate total, and a `.budget-exempt` ratchet that defers a target's budget until its exemption file is deleted. It fails on any exact paragraph of 60 words or more shared by two `SKILL.md` files, on a relative link that does not resolve, and on generated router drift via `./scripts/build-router.sh --check`. CI runs the same check on every push and pull request.
 
 ## Agent skills
 

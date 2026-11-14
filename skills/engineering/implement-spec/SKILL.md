@@ -61,7 +61,7 @@ Conflicts are resolved by keeping both sides: the integration branch's merged wo
 
 3. Create the integration branch and record it in the progress record. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
 
-4. Use **implementer subagents** to implement the dispatchable frontier, each in its own worktree on its own branch. Implementers follow `implement`'s investigate, plan, tdd, verify, and review phases (see `skills/engineering/implement/SKILL.md`); the human runs `implement` for a solo ticket. Each implementer subagent:
+4. Use **implementer subagents** to implement the dispatchable frontier, each in its own worktree on its own branch. Implementers follow the phases `implement` defines: investigate, plan, tdd, verify, and review. The human runs `implement` for a solo ticket. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - reads its ticket's acceptance criteria and implements them as written. Implementers cannot edit the spec, tickets, or acceptance criteria. If a criterion is wrong, ambiguous, or impossible, stop and report it; never change it to match the code;
    - merges the integration branch tip into its own branch before reporting done;

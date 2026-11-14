@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-skills`. Each ticket must clear `triage`'s [definition of ready](../triage/SKILL.md#definition-of-ready); this skill does not restate it.
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-skills`. Each ticket must clear `triage`'s definition of ready (run `/triage` to see it); this skill does not restate it.
 
 ## Track the work
 
