@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Use when writing a PR body."
+description: "Use when writing a PR body, or when a pull request needs its summary, evidence, checks, review route, rollback, security surface, scope, or merge danger made reviewable."
 metadata:
   credits:
     skill: show-me
@@ -35,7 +35,6 @@ Use this template for writing the PR body:
 ## How to review
 
 1. `<path>`: <what to read for>
-2. `<path>`: <what to read for>
 
 **Highest risk:** <area>, because <failure it could cause>.
 
@@ -74,134 +73,17 @@ Skip all preambles and keep prose brief. Use the user's domain language from `GL
 
 ### Summary
 
-Pick the smallest view that makes the key point clear.
+Pick the smallest view that makes the key point clear. A sentence, a tree, a Mermaid diagram, or a diff all work. Place the visual next to the short text it supports, and keep only the calls, files, props, states, and boundaries needed to answer the reviewer's current question.
 
-- Show logic or an algorithm as pseudocode:
-
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
-
-- Show runtime control flow as a call tree:
-
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
-
-- Show UI structure as a component tree, including state and module boundaries that matter:
-
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
-
-- Show file responsibility or a broad refactor as a shallow file tree:
-
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
-
-- Show component interaction, control flow, or data flow with Mermaid:
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
-
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
-
-For a component change:
-
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
-
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
-
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
-
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
-}
-```
-
-#### Guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
+When the change is visual or structural and a sentence cannot show its shape, use a worked example from [summary visuals](references/summary-visuals.md): pseudocode, call tree, component tree, file tree, Mermaid `sequenceDiagram`, or diff.
 
 ### Evidence
 
-Concrete evidence that the change works. Show a before and after.
-
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
-
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+Concrete evidence that the change works, with a before and after. Screenshots are strongest when the change is visual and the environment supports them. Execution-based evidence is next: show the exact test that failed and now passes, or the console output that proves the new path.
 
 ### Checks
 
-List the commands you actually ran and what they printed. Copy the command as it was run, including the directory or working directory when it matters. Record the observed result, not the expected one: the exit code plus the line that proves it, for example `exit 0, 219 files checked`, `12 passed, 0 failed`, or `HTTP 201`.
+List the commands you actually ran and what they printed. Copy the command as it was run, including the directory when it matters. Record the observed result, not the expected one: the exit code plus the line that proves it, for example `exit 0, 219 files checked`, `12 passed, 0 failed`, or `HTTP 201`.
 
 A check that was not run is a row, never an omission. Write `not run` and the reason: a missing credential, a service you cannot reach, a suite that does not exist for this file. "Probably fine" is not a reason, and a green check from before your last edit is stale. Re-run the commands before marking the PR ready, or say that you did not.
 
@@ -209,13 +91,7 @@ Do not paste long logs. Keep the proving line and link the artifact if a reviewe
 
 ### How to review
 
-Give the reviewer a route, not a file inventory. Name the read order and why each stop matters:
-
-```markdown
-1. `src/orders/refund.ts`: the new decision path and the only behaviour change.
-2. `src/orders/refund.test.ts`: the cases that pin it.
-3. `src/api/refunds.ts`: the caller that now depends on it.
-```
+Give the reviewer a route, not a file inventory. Name the read order and why each stop matters, for example: the new decision path, the cases that pin it, then the caller that now depends on it.
 
 Then name the highest-risk area and the failure it could cause. Point at the exact file or function, and say what a reviewer should check there: an auth branch, a migration that rewrites a column, a retry that can double-submit. "Review carefully" is not a risk area.
 
@@ -245,10 +121,10 @@ When a line does not apply, write `not applicable` with a reason: "no request pa
 
 ### Scope
 
-Name what is deliberately not in this PR. Adjacent bugs, refactors, follow-up tickets, and known limitations belong here, each with an issue link or a reason. This stops a reviewer from reading a missing piece as an oversight, and stops the PR from growing to cover it. Also state the one thing the PR does, so the boundary is clear from both sides.
+Name what is deliberately not in this PR. Adjacent bugs, refactors, follow-up tickets, and known limitations belong here, each with an issue link or a reason. Also state the one thing the PR does, so the boundary is clear from both sides.
 
 ### Merge Danger
 
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
+Describe whether it is a one-way or two-way door. You can walk back through two-way doors, but not one-way doors, so a PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
 
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+The blast radius is the potential impact or scope of the changes introduced by this PR: layout shift, breakages for consumers, mobile responsiveness, and the like.
