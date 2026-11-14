@@ -10,9 +10,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 ## Track the work
 
-Open a todo list before step 1 with one item per step below, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`). Keep exactly one item `in_progress`, and mark a step `completed` only when its output exists (the seams, the written spec, the published issue), not when you start it. Add steps discovered while exploring and mark abandoned ones `cancelled`.
-
-The list is a session aid: the published spec is the deliverable, and a `completed` item is not a published artifact.
+Track the phases with your harness's todo tool; a todo is not evidence.
 
 ## Process
 
