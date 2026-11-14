@@ -11,9 +11,7 @@ When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear me
 
 ## Track the work
 
-Open a todo list before Phase 1, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per phase, and one per hypothesis you are actively testing. Keep exactly one item `in_progress`, and mark a phase `completed` only when its completion criterion is met (a tight red loop, a minimised repro, a confirmed cause), not when you start it. When you skip a phase, say why in the item rather than deleting it.
-
-The list is a session aid: the feedback loop and the regression test are the evidence, and a `completed` item is not a reproduced bug.
+Track the phases with your harness's todo tool; a todo is not evidence.
 
 ## Redact
 

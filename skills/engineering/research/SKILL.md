@@ -9,9 +9,7 @@ Research answers a decision, it does not build an archive. Spin up a **backgroun
 
 ## Track the work
 
-Open a todo list before searching, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per question the answer must settle, and one per source tier you intend to consult. Keep exactly one item `in_progress`, and mark a question `completed` only when it has a cited answer or an explicit negative finding, not when you start reading. Add questions that surface mid-research and mark dead ends `cancelled`.
-
-The background agent gets the same instruction in its brief. The list is a session aid: the cited Markdown file is the deliverable.
+Track the phases with your harness's todo tool; a todo is not evidence.
 
 ## Source hierarchy
 

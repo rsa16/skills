@@ -11,9 +11,7 @@ General correctness, naming, structure, readability, and style are out of scope.
 
 ## Track the work
 
-Open a todo list before mapping the attack surface, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`): one item per process step, plus one per checklist area you judge in scope. Keep exactly one item `in_progress`, and mark an area `completed` only after you have read its code and can state either a finding or why it does not apply. Add areas surfaced by the diff and mark ones you rule out `cancelled` with the reason.
-
-The list is a session aid: the report with proven findings and severities is the deliverable, and a `completed` item is not a checked boundary.
+Track the phases with your harness's todo tool; a todo is not evidence.
 
 ## Inputs
 
