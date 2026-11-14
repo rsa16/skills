@@ -63,7 +63,7 @@ Generated from each skill's frontmatter. **Invocation** is `user-invoked` or `mo
 | --- | --- | --- |
 | `ask-skills` | user-invoked | Ask which skill or flow fits your situation. |
 | `codebase-design` | model-invoked | Shared vocabulary for designing deep modules. |
-| `code-review` | model-invoked | Review a change along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match the originating issue/spec, or its ticket acceptance criteria?). |
+| `code-review` | model-invoked | Two-axis review: Standards (repo coding standards) and Spec (the originating issue, spec, or ticket criteria), run as parallel sub-agents with severity, evidence, and a merge recommendation. |
 | `diagnosing-bugs` | model-invoked | Diagnosis loop for hard bugs and performance regressions. |
 | `domain-modeling` | model-invoked | Build and sharpen a project's domain model. |
 | `git-guardrails-claude-code` | model-invoked | Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. |
