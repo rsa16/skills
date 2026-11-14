@@ -34,6 +34,7 @@ Anything not listed as forked is vendored.
 | `skills/engineering/diagnosing-bugs/` | Todo-list discipline across the diagnosis phases and the hypotheses under test. |
 | `skills/engineering/security-review/` | Todo-list discipline across the process steps and checklist areas. |
 | `skills/engineering/setup-harness/` | Todo-list discipline across the process steps and harness surfaces. |
+| `skills/engineering/minimal-change/` | Body cut to the context-economy budget; terms, taxonomy, and report template offloaded to `references/`. |
 | `skills/engineering/pr/` | Checks with observed results, how to review, rollback, security, and scope sections. |
 | `skills/engineering/research/` | Source hierarchy, citation rule, confidence, conflict handling, negative findings, redaction, stop condition, and output template. |
 | `skills/engineering/retro/` | Session metrics, proof that a proposed guardrail fails on the old mistake, action items with an owner and date, and follow-up. |
