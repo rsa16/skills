@@ -107,3 +107,50 @@ Kept here, but no flow routes to them. Reach for one directly when the job is sp
 
 - `/setup-skills` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/setup-skills/SKILL.md)): configure the issue tracker, triage labels, and domain docs before your first engineering flow.
 - `/setup-harness` ([SKILL.md](https://github.com/rsa16/skills/blob/main/skills/engineering/setup-harness/SKILL.md)): establish the engineering harness (install and check commands, CI, hooks, secret scanning, dependency audit, branch protection guidance, `AGENTS.md`, and verification docs) once per repo, after `/setup-skills`.
+
+## Skill inventory
+
+The full list, generated from each skill's frontmatter. **Invocation** says whether you run it (`user-invoked`) or the agent reaches for it on its own (`model-invoked`). This table is an index, not a source of truth: each skill's `SKILL.md` wins. After adding, renaming, or removing a skill, run `./scripts/build-router.sh`; `./scripts/check-skills.sh` fails when this block is stale.
+
+<!-- BEGIN GENERATED SKILL INVENTORY -->
+
+| Skill | Invocation | Description |
+| --- | --- | --- |
+| `ask-skills` | user-invoked | Ask which skill or flow fits your situation. |
+| `codebase-design` | model-invoked | Shared vocabulary for designing deep modules. |
+| `code-review` | model-invoked | Review a change along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match the originating issue/spec, or its ticket acceptance criteria?). |
+| `diagnosing-bugs` | model-invoked | Diagnosis loop for hard bugs and performance regressions. |
+| `domain-modeling` | model-invoked | Build and sharpen a project's domain model. |
+| `git-guardrails-claude-code` | model-invoked | Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. |
+| `grilling` | model-invoked | Grill the user relentlessly about a plan, decision, or idea. |
+| `grill-me` | user-invoked | A relentless interview to sharpen a plan or design. |
+| `grill-with-docs` | user-invoked | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
+| `handoff` | user-invoked | Write a durable handoff document another agent can continue from. |
+| `implement` | user-invoked | Implement a bounded change from a spec or tickets, then stage it and return a review packet with a commit message. |
+| `implement-spec` | user-invoked | Implement the result of /to-spec and /to-tickets in code. |
+| `improve-codebase-architecture` | user-invoked | Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. |
+| `migrate-to-shoehorn` | model-invoked | Migrate test files from `as` type assertions to @total-typescript/shoehorn. |
+| `minimal-change` | user-invoked | Audit a change or plan for bloat: prove every element is needed, or cut it. |
+| `plan-change` | model-invoked | Produce a read-only, code-grounded implementation plan for a change whose what and why are already settled by a ticket, spec, or conversation. |
+| `pr` | model-invoked | Use when writing a PR body. |
+| `prototype` | model-invoked | Build a throwaway prototype to answer a design question. |
+| `research` | model-invoked | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. |
+| `retro` | user-invoked | Conduct a retrospective on a coding session. |
+| `scaffold-exercises` | model-invoked | Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. |
+| `security-review` | model-invoked | Security pass over a change, separate from a general code review. |
+| `setup-harness` | user-invoked | Set up a repo's engineering harness: reproducible setup, one check command, CI, fast hooks, secret scanning, dependency audit, branch protection guidance, and an AGENTS.md operating manual. |
+| `setup-pre-commit` | model-invoked | Set up a fast, staged-file pre-commit hook that formats and lints only staged files and runs a quick typecheck, with full tests, secret scanning, and dependency audit in CI or pre-push. |
+| `setup-skills` | user-invoked | Configure this repo's context for the engineering skills: issue tracker, triage label vocabulary, and domain doc layout. |
+| `tdd` | model-invoked | Test-driven development. |
+| `teach` | user-invoked | Teach the user a new skill or concept, within this workspace. |
+| `to-questionnaire` | user-invoked | Turn a decision you can't fully answer into a questionnaire for someone else to fill in. |
+| `to-spec` | user-invoked | Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. |
+| `to-tickets` | user-invoked | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker). |
+| `triage` | user-invoked | Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs. |
+| `verify-change` | model-invoked | Verify a change against a ladder of static checks, focused tests, integration, runtime or end-to-end proof, and a diff audit, recording the exact command and observed result at each level. |
+| `wait-what` | user-invoked | Stop. |
+| `wayfinder` | user-invoked | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. |
+| `wizard` | model-invoked | Generate an interactive bash wizard that walks a human through steps only they can perform. |
+| `writing-for-agents` | model-invoked | Writing documents for agents. |
+
+<!-- END GENERATED SKILL INVENTORY -->

@@ -13,6 +13,7 @@ set -euo pipefail
 #     reverse (a model-invoked skill must not disable implicit invocation)
 #   - every skill is linked from its bucket README
 #   - every skill is mentioned in the `ask-skills` router
+#   - the generated inventory block in the `ask-skills` router is current
 #   - no two skills share a name
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -159,6 +160,11 @@ fi
 
 printf '\n'
 if ! "$REPO/scripts/check-skill-budgets.sh"; then
+  errors=$((errors + 1))
+fi
+
+printf '\n'
+if ! "$REPO/scripts/build-router.sh" --check; then
   errors=$((errors + 1))
 fi
 
