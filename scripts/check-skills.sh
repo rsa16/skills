@@ -18,63 +18,13 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 ROUTER="$REPO/skills/engineering/ask-skills/SKILL.md"
+. "$REPO/scripts/lib/frontmatter.sh"
 errors=0
 count=0
 
 fail() {
   printf 'error: %s\n' "$*" >&2
   errors=$((errors + 1))
-}
-
-# Print the YAML frontmatter body, excluding the `---` fences. Non-zero if the
-# file does not start with `---` or never closes it.
-read_frontmatter() {
-  awk '
-    NR == 1 {
-      if ($0 != "---") exit 1
-      next
-    }
-    $0 == "---" { closed = 1; exit }
-    { print }
-    END { if (!closed) exit 2 }
-  ' "$1"
-}
-
-# Print the value of a top-level frontmatter key. Only the first match is used.
-# A block scalar (`|`, `|-`, `|+`, `>`, `>-`, `>+`) yields its non-empty
-# indented continuation lines, so a present but empty block reads as empty.
-frontmatter_value() {
-  printf '%s\n' "$1" | awk -v key="$2" '
-    index($0, key ":") == 1 {
-      value = substr($0, length(key) + 2)
-      sub(/^[[:space:]]+/, "", value)
-      sub(/[[:space:]]+$/, "", value)
-      if (value ~ /^[|>][-+]?$/) {
-        block = 1
-        next
-      }
-      print value
-      exit
-    }
-    block {
-      if ($0 ~ /^[[:space:]]*$/) next
-      if ($0 ~ /^[[:space:]]+[^[:space:]]/) {
-        print $0
-        next
-      }
-      exit
-    }
-  '
-}
-
-# Remove matching single or double quotes around a scalar value.
-unquote() {
-  local value="$1"
-  case "$value" in
-    \"*\") value="${value#\"}"; value="${value%\"}" ;;
-    \'*\') value="${value#\'}"; value="${value%\'}" ;;
-  esac
-  printf '%s\n' "$value"
 }
 
 declare -a seen_names=()

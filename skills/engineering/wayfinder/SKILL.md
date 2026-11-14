@@ -4,7 +4,7 @@ description: Plan a huge chunk of work (more than one agent session can hold) as
 disable-model-invocation: true
 ---
 
-A loose idea has arrived, too big for one session, wrapped in fog: the way to the **destination** isn't visible. This skill charts a **shared map** on the issue tracker, then resolves its **decision tickets** (questions whose answer is a decision, not a build slice) one at a time until the route is clear. Name the destination first; it shapes every ticket and fixes scope.
+A loose idea arrives, too big for one session, wrapped in fog: the way to the **destination** isn't visible. This skill charts a **shared map** on the issue tracker, then resolves its **decision tickets** (questions whose answer is a decision, not a build slice) one at a time until the route is clear. Name the destination first; it shapes every ticket and fixes scope.
 
 ## Track the work
 
@@ -12,7 +12,7 @@ Track the phases with your harness's todo tool; a todo is not evidence.
 
 ## Plan, don't do
 
-Wayfinder is **planning** by default: each ticket resolves a decision, and the map is done when nothing is left to decide. The pull to just do the work signals the map's edge. Only an effort's **Notes** can carry execution into the map; absent that, produce decisions, not deliverables.
+Wayfinder is **planning** by default: each ticket resolves a decision, and the map is done when nothing is left to decide. Only an effort's **Notes** can carry execution into the map; absent that, produce decisions, not deliverables.
 
 ## Refer by name
 
@@ -24,7 +24,7 @@ The map is a single issue labelled `wayfinder:map`, its tickets child issues. It
 
 **Maps and tickets are visible to collaborators.** Treat every map body, ticket body, resolution comment, and linked asset as readable by everyone with tracker access. Do not put secrets, credentials, tokens, connection strings, customer identifiers, or personal data in them. If a decision depends on a secret, cite only where it lives, such as a secret manager entry or an environment variable, and write `[redacted: kind]` where the value would go; never paste the value itself.
 
-**Where the map, tickets, blocking, and frontier queries live is tracker-specific.** If none was provided, tell the user to run `/setup-skills` and consult its "Wayfinding operations" section; otherwise use the local-markdown tracker.
+**Where the map, tickets, blocking, and frontier queries live is tracker-specific.** Consult the tracker doc's "Wayfinding operations" section for how this repo expresses them. If no tracker was provided, tell the user to run `/setup-skills` and default to the local-markdown tracker until one exists.
 
 The map and ticket body shapes are in [map-shapes.md](references/map-shapes.md); load it when creating either.
 
