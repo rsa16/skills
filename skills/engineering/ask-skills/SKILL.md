@@ -130,15 +130,15 @@ The full list, generated from each skill's frontmatter. **Invocation** says whet
 | `implement-spec` | user-invoked | Implement the result of /to-spec and /to-tickets in code. |
 | `improve-codebase-architecture` | user-invoked | Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. |
 | `migrate-to-shoehorn` | model-invoked | Migrate test files from `as` type assertions to @total-typescript/shoehorn. |
-| `minimal-change` | user-invoked | Audit a change or plan for bloat: prove every element is needed, or cut it. |
+| `minimal-change` | user-invoked | Audit a change or plan element by element, prove each one is needed, and cut what is not. |
 | `plan-change` | model-invoked | Produce a read-only, code-grounded implementation plan for a change whose what and why are already settled by a ticket, spec, or conversation. |
-| `pr` | model-invoked | Use when writing a PR body. |
+| `pr` | model-invoked | Use when writing a PR body, or when a pull request needs its summary, evidence, checks, review route, rollback, security surface, scope, or merge danger made reviewable. |
 | `prototype` | model-invoked | Build a throwaway prototype to answer a design question. |
 | `research` | model-invoked | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. |
 | `retro` | user-invoked | Conduct a retrospective on a coding session. |
 | `scaffold-exercises` | model-invoked | Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. |
 | `security-review` | model-invoked | Security pass over a change, separate from a general code review. |
-| `setup-harness` | user-invoked | Set up a repo's engineering harness: reproducible setup, one check command, CI, fast hooks, secret scanning, dependency audit, branch protection guidance, and an AGENTS.md operating manual. |
+| `setup-harness` | user-invoked | Set up a repo's engineering harness: one install command, one check command, CI, hooks, secret scanning, dependency audit, branch protection, and an AGENTS.md operating manual. |
 | `setup-pre-commit` | model-invoked | Set up a fast, staged-file pre-commit hook that formats and lints only staged files and runs a quick typecheck, with full tests, secret scanning, and dependency audit in CI or pre-push. |
 | `setup-skills` | user-invoked | Configure this repo's context for the engineering skills: issue tracker, triage label vocabulary, and domain doc layout. |
 | `tdd` | model-invoked | Test-driven development. |
@@ -147,7 +147,7 @@ The full list, generated from each skill's frontmatter. **Invocation** says whet
 | `to-spec` | user-invoked | Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. |
 | `to-tickets` | user-invoked | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker). |
 | `triage` | user-invoked | Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs. |
-| `verify-change` | model-invoked | Verify a change against a ladder of static checks, focused tests, integration, runtime or end-to-end proof, and a diff audit, recording the exact command and observed result at each level. |
+| `verify-change` | model-invoked | Verify a change with static checks, focused tests, integration, runtime proof, and a diff audit, recording command and observed result. |
 | `wait-what` | user-invoked | Stop. |
 | `wayfinder` | user-invoked | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. |
 | `wizard` | model-invoked | Generate an interactive bash wizard that walks a human through steps only they can perform. |
