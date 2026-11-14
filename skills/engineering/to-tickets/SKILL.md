@@ -8,13 +8,11 @@ disable-model-invocation: true
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-skills`.
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-skills`. Each ticket must clear `triage`'s [definition of ready](../triage/SKILL.md#definition-of-ready); this skill does not restate it.
 
 ## Track the work
 
-Open a todo list before step 1 with one item per step below, using the harness's todo tool (OpenCode: `todowrite`; Claude Code: `TodoWrite`; Codex: `update_plan`). Keep exactly one item `in_progress`, and mark a step `completed` only when its output exists (the drafted slices, the checked edges, the published tickets), not when you start it. Add steps discovered while exploring and mark abandoned ones `cancelled`.
-
-The list is a session aid: the published tickets are the deliverable, and a `completed` item is not a ticket that exists on the tracker.
+Track the phases with your harness's todo tool; a todo is not evidence.
 
 ## Process
 
@@ -83,6 +81,8 @@ Publish the approved tickets. **How** depends on the tracker `/setup-skills` con
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
 Do NOT close or modify any parent issue.
+
+In either form, the ticket's **definition of done** is its completion condition, checked after the work, not a readiness checklist.
 
 <local-ticket-template>
 
