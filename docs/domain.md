@@ -17,3 +17,7 @@ _Ref_: #49
 **A test-less change is named as such.**
 _Scenario_: A documentation, config-value, generated-file, or dependency edit has no behaviour to prove. It may proceed untested, and the review packet says so rather than implying test-first.
 _Ref_: #49
+
+**A behaviour rule in skill prose has exactly one owning skill; every other skill delegates to it by name.**
+_Scenario_: Two skills restate one rule in their own words; they drift, and an agent loading only one never learns the other disagrees. Phase steps and stop conditions stay with the orchestrator, not a delegate.
+_Ref_: #51
