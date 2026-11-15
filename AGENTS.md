@@ -40,7 +40,7 @@ The five canonical triage roles map directly to labels of the same name. See `do
 
 ### Domain docs
 
-Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
+Single-context: `GLOSSARY.md`, `docs/domain.md`, and `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
 
 ## Upstream
 

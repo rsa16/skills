@@ -40,7 +40,7 @@ Inspect:
 
 Record the files and symbols inspected; the report names them.
 
-**Generated tests are code under review.** Tests from an agent, codemod, or generator are not exempt. Check for tautological assertions, assertions that restate the implementation, weakened or deleted expectations, snapshot churn that hides a behaviour change, and nondeterminism. A test that cannot fail is a finding.
+**Generated tests are code under review.** Tests from an agent, codemod, or generator are not exempt. Check for tautological assertions, weakened or deleted expectations, snapshot churn that hides a behaviour change, and nondeterminism. A test that cannot fail, or that only makes sense once you read the implementation, is a finding.
 
 ### 3. Identify the spec source
 
@@ -90,7 +90,7 @@ Run the deterministic checks for the change yourself. When the ladder outgrows s
 Report all three:
 
 - **Merge recommendation**: `merge`, `merge after fixing blockers` (or `merge after fixing blockers and majors`), or `do not merge`, with a one-line reason. It is the decision, not a winner across axes, and may name a blocker on either.
-- **Checks actually executed**: each command run and its observed result, including failures and checks not run with the reason. Never claim a check that did not run; never present a planned check as evidence.
+- **Checks actually executed**: each command run and its observed result, including failures and checks not run with the reason. Never present a planned or unrun check as evidence.
 - **Remaining uncertainty**: what the review could not establish, such as runtime behaviour, external callers, a missing spec, a flaky test, or an unread file.
 
 ### 8. Delegate the other cognitive jobs
