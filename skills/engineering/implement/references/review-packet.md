@@ -31,8 +31,8 @@ Write the packet at this shape. Start at the title: no preamble and no restating
 
 ## Evidence and checks
 
-- **Before:** <failing test or observed behaviour>
-- **After:** <passing test or observed behaviour>
+- **Before:** <one red per acceptance criterion: the test name and the failure text it produced; "no seam, stopped" or "non-code edit, untested" where no red applies>
+- **After:** <the passing test or observed behaviour>
 
 | Level | Command | Observed result |
 | --- | --- | --- |

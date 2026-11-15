@@ -25,7 +25,7 @@ Read, in this order:
 - every caller of the interfaces you expect to touch, including exported symbols, routes, events, and schemas;
 - `GLOSSARY.md` if it exists, and ADRs that govern the area.
 
-Run `git status` first. Preserve unrelated working-tree changes: do not revert, stash, discard, or commit them. Keep your own edits inside the touch set; staging happens in step 8.
+Run `git status` first. Preserve unrelated working-tree changes: do not revert, stash, discard, or commit them. Keep your own edits inside the touch set.
 
 Forbid unrelated refactors. If the module needs one, note it and leave it out of this change.
 
@@ -33,15 +33,15 @@ Forbid unrelated refactors. If the module needs one, note it and leave it out of
 
 Call the Skill tool with "plan-change" for multi-file or consequential work. Planning is read-only, so make no production edits until the plan is approved and every consequential choice is settled.
 
-For a small, bounded change, state the touch set and the verification commands inline instead. Either way, name what you will edit, create, and leave untouched, and the command that proves each acceptance criterion.
+For a small, bounded change, state the touch set and the verification commands inline instead. Either way, name what you will edit, create, and leave untouched, the first failing test and its seam for each acceptance criterion, and the command that proves each.
 
 Stop if the plan reveals a decision the ticket has not settled.
 
 ## 4. Build test-first
 
-Call the Skill tool with "tdd" at the pre-agreed seams. Work one vertical slice at a time: one failing test, the smallest implementation that passes it, then refactor within the slice.
+Call the Skill tool with "tdd" at the pre-agreed seams.
 
-Watch every new test fail for the right reason before making it pass.
+Write no production code before a failing test demands it. Work one vertical slice at a time: write the test, watch it fail for the right reason, write the smallest implementation that passes, then refactor within the slice. A refactor needs a test that already passes before the code moves. If you find code written before its test, delete it, write the test, watch it fail, and reimplement. When no seam can prove a change first, stop and report. Only a non-code edit may go untested, and the packet names it as such.
 
 Never weaken, skip, or delete a test to get green. A changed requirement goes to the human; the test encodes a requirement you do not own.
 
@@ -49,25 +49,23 @@ Never weaken, skip, or delete a test to get green. A changed requirement goes to
 
 Run static checks (typecheck, lint, format, build) frequently, focused tests per slice, and the full suite at the end. Use the repository's documented commands from `AGENTS.md`, CI config, or package scripts.
 
-Record the exact command and observed result as you go. A check you did not run is "not run" with a reason, never an assumed pass.
+Record the exact command and observed result as you go, including the red that first proved each acceptance criterion. A check you did not run is "not run" with a reason, never an assumed pass.
 
 ## 6. Self-review the diff
 
 Read the complete change, not just the files you remember editing: `git diff HEAD` plus untracked files listed by `git status --short`. Look for scope creep and files outside the touch set, unrelated refactors or formatting churn, weakened or deleted tests, silent failure (swallowed errors, ignored return values, over-broad catches, defaults that hide a failure), debug output, commented-out code, secrets, and unapproved dependency or lockfile changes.
 
-Fix findings in a separate pass, then re-run the affected checks.
-
 ## 7. Verify and review
 
 Call the Skill tool with "verify-change", then the Skill tool with "code-review".
 
-This skill never commits, so review the working tree: use `code-review`'s working-tree mode and read `git diff HEAD` plus untracked files. There is no committed range to review. Keep the order verify, review, fix, stage, packet.
+This skill never commits, so review the working tree: use `code-review`'s working-tree mode and read `git diff HEAD` plus untracked files. Keep the order verify, review, fix, stage, packet.
 
 Fix findings in a separate pass, one correction at a time, and re-run the checks they affect. If a correction reopens the design or expands scope, return to step 3 or stop and report.
 
 ## 8. Stage the change
 
-Stage only when every acceptance criterion is met, `verify-change` is green, and `code-review` has no open blocker or major. If a criterion is unmet, or a check is red or unrun without a reason, skip this step: write the packet without a `Staged` section and leave the working tree unstaged. Minors from `code-review` do not block staging; list them under remaining risk.
+Stage only when every acceptance criterion is met, `verify-change` is green, and `code-review` has no open blocker or major. If a criterion is unmet, or a check is red or unrun without a reason, do not stage. Minors from `code-review` do not block staging; list them under remaining risk.
 
 Stage the touch set with explicit paths. Never `git add -A`, `git add .`, or `git commit -a`:
 
@@ -76,16 +74,15 @@ git add -- path/to/changed path/to/new
 git diff --cached --stat
 ```
 
-Confirm the staged set is exactly the touch set and that no unrelated working-tree change is staged. Unstage a file you did not intend with `git restore --staged <path>`. Never commit and never push. If the change is stopped for a reason in "Stop and report", do not stage it.
+Confirm the staged set is exactly the touch set and that no unrelated working-tree change is staged. Unstage a file you did not intend with `git restore --staged <path>`.
 
 ## 9. Write the review packet
 
-The review packet is the deliverable: a human reads it to understand what changed, why the change flows the way it does, and how it fits the rest of the system. Write it after staging so it describes the staged set.
+A human reads the packet to understand what changed and how it fits the system. Write it after staging so it describes the staged set.
 
 Review packet: [references/review-packet.md](references/review-packet.md).
 
-- Never present a planned check as an executed one.
-- Quote every acceptance criterion from the ticket and mark each met or unmet.
+- Quote every acceptance criterion and mark each met or unmet.
 - Add one security line only when the diff touches authentication, authorization, input handling, PII, secrets, uploads, deserialization, SQL, shell execution, or a dependency; name what changed, or state that it did not, and omit the line otherwise.
 - End after the packet. Do not commit, push, or offer to; never suggest `--no-verify`. Close with one line naming the next human action: review the staged diff, or run `git commit -F -` and paste the message. When nothing is staged, name what must happen before it can be.
 
@@ -106,8 +103,8 @@ State what you found, why it crosses the line, the options, and what has been do
 ## Done when
 
 - Every acceptance criterion is met, or explicitly reported as unmet.
-- The touch set and verification commands were stated before editing.
-- New behaviour has a test that was observed red first, and the full suite passes.
+- The touch set, first failing test, and verification commands were stated before editing.
+- Every new behaviour was proven by a test observed red before any implementation of it existed, and the full suite passes.
 - Static checks pass, and the verification matrix records every level as pass or not run with a reason.
 - The diff audit found no scope creep, unrelated refactors, weakened tests, or silent failure.
 - Only the touch set is staged, nothing is committed, and no unrelated working-tree change was staged.
