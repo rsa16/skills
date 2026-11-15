@@ -9,7 +9,7 @@ set -eu
 #   - body words after the closing frontmatter fence, printed per skill
 #   - the nine target skills are capped at 1,200 body words and 40
 #     description words while they have no `.budget-exempt` file
-#   - the nine target skills total at most 10,553 body words once every
+#   - the nine target skills total at most 10,000 body words once every
 #     exemption is gone (the ratchet closes when the last exemption is deleted)
 #   - no paragraph of 60 words or more appears verbatim in two SKILL.md files
 #   - the retired tracking phrase "Open a todo list before" appears nowhere
@@ -23,7 +23,7 @@ set -eu
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 . "$REPO/scripts/lib/frontmatter.sh"
 BODY_CEILING=1200
-TOTAL_CEILING=10553
+TOTAL_CEILING=10000
 DESCRIPTION_CEILING=40
 DUPLICATE_WORDS=60
 

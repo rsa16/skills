@@ -26,7 +26,7 @@ Every skill is a directory containing `SKILL.md`, and usually `agents/openai.yam
 
 ## Checks
 
-Run `./scripts/check-skills.sh` after adding, renaming, or removing a skill. It validates frontmatter, name-to-directory matching, invocation parity, `agents/openai.yaml` presence, bucket README coverage, `ask-skills` coverage, and duplicate names. It also enforces the skill budgets: 1,200 body words per target skill, 40 description words, a 10,553 aggregate total, and a `.budget-exempt` ratchet that defers a target's budget until its exemption file is deleted. It fails on any exact paragraph of 60 words or more shared by two `SKILL.md` files, on a relative link that does not resolve, and on generated router drift via `./scripts/build-router.sh --check`. CI runs the same check on every push and pull request.
+Run `./scripts/check-skills.sh` after adding, renaming, or removing a skill. It validates frontmatter, name-to-directory matching, invocation parity, `agents/openai.yaml` presence, bucket README coverage, `ask-skills` coverage, and duplicate names. It also enforces the skill budgets: 1,200 body words per target skill, 40 description words, a 10,000 aggregate total, and a `.budget-exempt` ratchet that defers a target's budget until its exemption file is deleted. It fails on any exact paragraph of 60 words or more shared by two `SKILL.md` files, on a relative link that does not resolve, and on generated router drift via `./scripts/build-router.sh --check`. CI runs the same check on every push and pull request.
 
 ## Agent skills
 
