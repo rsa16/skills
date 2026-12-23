@@ -28,6 +28,7 @@ Anything not listed as forked is vendored.
 | `skills/engineering/wayfinder/` | Skill-id rename plus a human approval gate, charting budget, stop condition, and risk register. |
 | `skills/engineering/tdd/` | Resolves the refactor contradiction and adds test-integrity rules. |
 | `skills/engineering/codebase-design/` | Explicit contracts, one-way dependency direction, and a god-module guard on top of the deep-module vocabulary. |
+| `skills/engineering/code-readability/` | New local skill with no upstream counterpart; never overwrite from upstream. |
 | `skills/engineering/domain-modeling/` | `docs/domain.md` for invariants and business rules, kept separate from the vocabulary-only `GLOSSARY.md`. |
 | `skills/engineering/plan-change/` | Todo-list discipline over the planning steps, and a note that session todos do not break the read-only rule. |
 | `skills/engineering/verify-change/` | Todo-list discipline mapped to the verification ladder and its matrix. |

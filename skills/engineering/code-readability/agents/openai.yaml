@@ -1,0 +1,3 @@
+interface:
+  display_name: "Code Readability"
+  short_description: "Refactor existing code for human readability and maintainability"

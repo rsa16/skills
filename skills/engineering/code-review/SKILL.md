@@ -57,10 +57,7 @@ If none exists, the Spec axis still runs, reports that **conformance cannot be j
 
 Search the repo for every file documenting how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
 
-On top of the repo's docs, the Standards axis always carries the [smell baseline](references/smell-baseline.md): fixed Fowler code smells that apply even when a repo documents nothing. Read it when the diff touches production code and no documented standard settles the design question. Two rules bind it:
-
-- **The repo overrides.** A documented standard wins; where it endorses what the baseline flags, suppress the smell.
-- **Always a judgement call.** Each smell is labelled a possibility, never a hard violation. Skip what tooling already enforces.
+On top of repo docs, the Standards axis checks documented repo standards only. Code-level readability and maintainability heuristics, including the [smell baseline](references/smell-baseline.md), are owned by `code-readability`; do not restate them here.
 
 ### 5. The finding contract
 
@@ -100,5 +97,6 @@ Security and runtime verification are separate passes with their own evidence ru
 - If the change touches authentication, authorization, input handling, secrets, data exposure, dependencies, or destructive operations, call the Skill tool with "security-review" and report its findings in a separate `## Security` section. Map severity: Critical or High is a blocker, Medium a major, Low a minor. A High cannot sit beside a `merge` verdict.
 - If the change needs runtime, integration, or end-to-end proof, or the executed checks are only static, call the Skill tool with "verify-change" and include its verification matrix.
 - If the Spec axis reports scope creep or the diff looks over-built, tell the human about `/minimal-change`, an element-by-element audit. It is user-invoked: do not call it with the Skill tool, and its absence is not a finding.
+- For code-level readability or draft residue, call the Skill tool with "code-readability" in change mode as a separate pass.
 
-Both are model-invoked: call them directly. Their output feeds the recommendation and uncertainty; the two-axis structure stays intact.
+The model-invoked passes above are called directly. Their output feeds the recommendation and uncertainty; the two-axis structure stays intact.

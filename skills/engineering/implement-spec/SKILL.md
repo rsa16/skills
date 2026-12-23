@@ -71,7 +71,7 @@ Conflicts are resolved by keeping both sides: the integration branch's merged wo
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** for the new tickets, but only those with disjoint touch sets. Update the progress record with the new frontier and keep overlapping tickets queued. This is safe concurrency: more work in flight only when the touch sets allow it.
 
-7. Once all tickets are merged, call the Skill tool with `verify-change` on the integration branch. Fix any red or missing check before continuing, then call the Skill tool with `code-review`. Fix all issues raised by the code review in a single **implementer subagent**, and re-run `verify-change` if those fixes changed code.
+7. Once all tickets are merged, call the Skill tool with `verify-change` on the integration branch. Fix any red or missing check before continuing, then call the Skill tool with `code-review`. Fix all issues raised by the code review in a single **implementer subagent**, re-run `verify-change` if those fixes changed code, and call the Skill tool with `code-readability` in change mode at the pre-ready close-out.
 
 8. Before the PR is marked ready, check the merged tickets and diff for high-risk change: authentication, authorization, payments, data migration, destructive operations, or a public API break. If any is present, stop and ask the human for explicit approval, and record who approved and what they approved in the progress record. Without that approval, leave the PR in draft.
 
