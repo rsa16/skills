@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # Ask Skills
 
-You don't remember every skill, so ask. Ask-skills maps the flows and points at the skill files.
+Ask-skills maps flows to skill files.
 
-**Source of truth:** each entry is a summary. The linked `SKILL.md` wins; read it before stating what a skill does or recommending a step be skipped.
+**Source of truth:** each entry is a summary. The linked `SKILL.md` wins; read it before stating what a skill does or recommending a skip.
 
 Most work runs along the **main flow**; on-ramps merge onto it.
 
@@ -20,7 +20,7 @@ Most work runs along the **main flow**; on-ramps merge onto it.
 
 3. **Shape the build.** Multi-session: `/to-spec` then `/to-tickets`; `/plan-change` plans a settled ticket. Then `/implement` (one ticket, fresh context) or `/implement-spec` (whole spec, one branch).
 
-4. **Prove and review.** `/tdd` one red-green slice at a time. `/verify-change` records exact commands and results. `/code-review` reviews Standards and Spec with severity, evidence, and a merge recommendation. `/minimal-change` audits a diff bigger than the problem. `/pr` shapes the PR body: checks, review order, rollback, security, scope.
+4. **Prove and review.** `/tdd` one red-green slice at a time. `/verify-change` records exact commands and results. `/code-review` reviews Standards and Spec with severity, evidence, and a merge recommendation. `/code-readability` refactors for readability and maintainability. `/minimal-change` audits a diff bigger than the problem. `/pr` shapes the PR body: checks, review order, rollback, security, scope.
 
    - `/security-review` is the security pass beside code review; `/triage` lists the minimum security-sensitive routing surface, and `security-review` goes broader.
 
@@ -28,7 +28,7 @@ Most work runs along the **main flow**; on-ramps merge onto it.
 
 ### Context hygiene
 
-Keep steps 1 to 3 in **one unbroken context window**; each `/implement` starts fresh from the ticket. At a boundary, see [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md).
+Keep steps 1 to 3 in **one unbroken context window**; each `/implement` starts fresh from the ticket. Boundary: see [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md).
 
 ## On-ramps
 
@@ -57,13 +57,14 @@ No flow routes here: `/setup-pre-commit`, `/git-guardrails-claude-code`, `/scaff
 
 ## Skill inventory
 
-Generated from each skill's frontmatter. **Invocation** is `user-invoked` or `model-invoked`. This table is an index, not a source of truth; each `SKILL.md` wins. Run `./scripts/build-router.sh` after any skill change.
+Generated from each skill's frontmatter. **Invocation** is `user-invoked` or `model-invoked`. This table is an index, not a source of truth. Run `./scripts/build-router.sh` after any skill change.
 
 <!-- BEGIN GENERATED SKILL INVENTORY -->
 
 | Skill | Invocation | Description |
 | --- | --- | --- |
 | `ask-skills` | user-invoked | Ask which skill or flow fits your situation. |
+| `code-readability` | model-invoked | Refactor existing code for human readability and maintainability without changing behavior. |
 | `code-review` | model-invoked | Two-axis review: Standards (repo coding standards) and Spec (the originating issue, spec, or ticket criteria), run as parallel sub-agents with severity, evidence, and a merge recommendation. |
 | `codebase-design` | model-invoked | Shared vocabulary for designing deep modules. |
 | `diagnosing-bugs` | model-invoked | Diagnosis loop for hard bugs and performance regressions. |

@@ -12,9 +12,9 @@ Both prompts carry:
 
 ## Standards sub-agent prompt
 
-Additional material: the list of standards-source files found in step 4, plus the full [smell baseline](smell-baseline.md) pasted in (the sub-agent has no other access to it).
+Additional material: the list of standards-source files found in step 4.
 
-Brief: "Report, per finding, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Give severity, file and line or a narrow range, the defect, a concrete failure scenario, why existing tests miss it, and a focused correction. Report only actionable findings; if there are none, say so. Do not invent findings. Order findings by severity."
+Brief: "Report, per finding, every place the diff violates a documented standard: cite the standard (file + the rule). Documented-standard breaches can be hard; judgement calls stay labelled as possibilities, and a documented repo standard always overrides. Skip anything tooling enforces. Code-level readability and draft-residue findings are out of scope here: they belong to the `code-readability` skill as a separate pass. Give severity, file and line or a narrow range, the defect, a concrete failure scenario, why existing tests miss it, and a focused correction. Report only actionable findings; if there are none, say so. Do not invent findings. Order findings by severity."
 
 ## Spec sub-agent prompt
 
