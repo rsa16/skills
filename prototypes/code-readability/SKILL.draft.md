@@ -1,11 +1,11 @@
 ---
 name: code-readability
-description: "Refactor existing code for human readability without changing behavior. Use when the user asks to clean up a change, file, or codebase, mentions readability, naming, comments, or draft residue, or when code reads like a draft."
+description: "Refactor existing code for human readability and maintainability without changing behavior. Use when the user asks to clean up a change, file, or codebase, mentions readability, naming, comments, draft residue, or maintainability, or when code reads like a draft."
 ---
 
-Reshape existing code so a reader understands it faster, without changing what it does. The rubric reference owns the 23 readability heuristics; this skill owns the target modes, finding contract, approval gate, and apply loop.
+Reshape existing code so a reader understands it faster and can change it safely, without changing what it does. Readability is the lens; code-level maintainability follows from entries such as duplication, change coupling, unused surface, speculative generality, and draft debris. The rubric reference owns the 23 code-level heuristics; this skill owns the target modes, finding contract, approval gate, and apply loop.
 
-Scope is code-level readability. Bugs, behavior changes, security, spec conformance, and architecture belong to other skills: note them and hand off.
+Scope is code-level readability and maintainability. Module boundaries, interfaces, seams, dependency direction, and architecture-level maintainability belong to `codebase-design` and `/improve-codebase-architecture`. Bugs, behavior changes, security, and spec conformance belong to other skills: note them and hand off.
 
 Track the phases with your harness's todo tool; a todo is not evidence.
 

@@ -108,6 +108,11 @@ These candidates were cut from the findings list by the contract or by the rubri
 - A4 (workflow, #57): on a dirty target, record the uncommitted baseline in the report and tag draft-residue findings with a confirm-intent risk so the approval gate asks whether the placeholder is in progress.
 - A5 (rubric, #56): add one line to #13 saying named thin wrappers over distinct primitive operations (for example overwrite vs patch) are not duplication when collapsing them hides which operation runs.
 - A6 (shape/placement, #60): the two-file layout (short `SKILL.md` plus rubric reference) worked; keep it. The rubric's entry names were enough for the report; no inline index needed.
+- A7 (human reaction, #60 and #56): name maintainability explicitly. The first draft claimed only "readability" even though the map destination says "readability and maintainability" and the rubric already carries code-level maintainability entries (unused surface, speculative generality, duplication, change coupling, draft debris, one job per function, accreted simplification). The revised draft description and opening name both, and draw the boundary: code-level maintainability is in scope through the readability lens; module and architecture-level maintainability stays with `codebase-design` and `/improve-codebase-architecture`. The revised draft does not claim the skill produces architecture-level maintainability.
+
+## Human reaction (HITL)
+
+Accepted with one change: the prototype leaned entirely on readability and never named maintainability, even though the map destination covers "human readability and maintainability". The draft skill, rubric scope rule, and this report were revised for A7 before publishing the verdict.
 
 ## Verdict
 
